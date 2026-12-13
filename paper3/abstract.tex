@@ -8,19 +8,21 @@ merchants make and asked to forecast plans held out by design: deeper cuts than 
 plan at all. Across \nFits{} fitted models we find four things. First, forecast accuracy is a fair guide between
 kinds of model (rank correlation with error on new plans \linkAllMin{} to \linkAllMax{}) and a poor guide between
 versions of one world model: where merchants plan into high-demand weeks the link reverses, down to \linkBWmOne{}
-(interval \linkBWmOneCi{}). Second, training the world model to learn the effect of actions (JEPA pretraining, a
-latent consistency check, adaptation at the plan date) leaves its error on new plans unchanged (\errLActLo{} to
+(interval \linkBWmOneCi{}). Second, the action-learning variants we tested (JEPA pretraining, a
+latent consistency check, adaptation at the plan date) leave the world model's error on new plans unchanged (\errLActLo{} to
 \errLActHi{} against \errLWm{}). Third, in the generated worlds what improves it is the recorded regular price and three price rules: sales may
 not fall as a cut deepens, the gain from deeper cuts may flatten, and a lasting regular price acts through its own
 elasticity. Given the same rules, a log-linear model is best when its curve can match the truth (error \errBLlShape{}
-against \errBShape{} for the world model with the rules and \errBLgbShape{} for LightGBM with the rules); in a world
-whose curve lies outside the rules, the world model with the rules is better than the simpler models we tested
-(ahead of the log-linear model with the rules in \hhBaseKWmLlWon{} of \hhBaseKWmLlN{} worlds, sign test $p$
-\hhBaseKWmLlP{}, and in \hhMedKWmLlWon{} of \hhMedKWmLlN{} when every model is tuned over its versions), and does as well without its recurrent cell. On real data
-(Breakfast at the Frat, The Complete Journey and M5), where only the rarest plans that were run can be scored, the
-rules lower the world model's error on pure price cuts deeper than any it saw (\reFPureWm{} to \reFPureWmShape{} on
-the Frat; \reCPureWm{} to \reCPureWmShape{}, within chance, on The Complete Journey), making it the most accurate model on one data set and close to LightGBM on the
-other, while neither the rules nor the recorded regular price help with lasting price moves. Fourth, a small share of random test plans helps every model a little. In a generated dosing world, a stress test in a second domain where doctors
+against \errBShape{} for the world model with the rules and \errBLgbShape{} for LightGBM with the rules); in the one
+generated design whose curve lies outside the rules, the world model with the rules is ahead of the log-linear model
+with the rules in \hhBaseKWmLlWon{} of \hhBaseKWmLlN{} worlds (sign test $p$ \hhBaseKWmLlP{}), and removing its
+recurrent cell barely changes its error. On real data
+(Breakfast at the Frat, The Complete Journey and M5), where only rare plans that were actually run can be scored, the
+rules lower the world model's error on cuts deeper than any it saw with no recorded display or circular support
+(\reFPureWm{} to \reFPureWmShape{} on the Frat), but LightGBM without the rules is still more accurate there
+(\reFPureLgb{}); across all Frat cuts that deep the rules raise its error (\reFDeepWm{} to \reFDeepWmShape{}); the
+gain on The Complete Journey (\reCPureWm{} to \reCPureWmShape{}) is within chance; and neither the rules nor the
+recorded regular price help with lasting price moves. Fourth, a small share of random test plans helps every model a little. In a generated dosing world, a stress test in a second domain where doctors
 dose sicker patients more, the first finding repeats; the dose rules fix the sign of a higher dose's effect but not its
 size, and adding the drug level built up from recent doses lowers the world model's error (\dsShapeErr{} to
 \dsExpShapeErr{}) though it still predicts only \dsExpRatioLo{} to \dsExpRatioHi{} of the true gain where doses

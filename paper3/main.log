@@ -1,7 +1,5 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.10.23)  21 NOV 2026 10:34
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.12.3)  13 DEC 2026 23:13
 entering extended mode
- restricted \write18 enabled.
- %&-line parsing enabled.
 **main.tex
 (./main.tex
 LaTeX2e <2023-11-01> patch level 1
@@ -249,191 +247,183 @@ LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
 (Font)                  OT1/cmr/bx/n --> TU/TeXGyrePagella(1)/b/n on input line
  27.
 
-Package fontspec Info: Could not resolve font "TeX Gyre Pagella Math/B" (it
+Package fontspec Info: Could not resolve font "Latin Modern Math/B" (it
 (fontspec)             probably doesn't exist).
 
 
-Package fontspec Info: Font family 'TeXGyrePagellaMath(0)' created for font
-(fontspec)             'TeX Gyre Pagella Math' with options
+Package fontspec Info: Font family 'LatinModernMath(0)' created for font
+(fontspec)             'Latin Modern Math' with options
 (fontspec)             [BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script
 =Math].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
-(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"TeX Gyre Pagella
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"Latin Modern
 (fontspec)             Math/OT:script=math;language=dflt;"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
 
 
-Package fontspec Info: Could not resolve font "TeX Gyre Pagella Math/B" (it
+Package fontspec Info: Could not resolve font "Latin Modern Math/B" (it
 (fontspec)             probably doesn't exist).
 
 
-Package fontspec Info: Font family 'TeXGyrePagellaMath(1)' created for font
-(fontspec)             'TeX Gyre Pagella Math' with options
+Package fontspec Info: Font family 'LatinModernMath(1)' created for font
+(fontspec)             'Latin Modern Math' with options
 (fontspec)             [BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script
-=Math,SizeFeatures={{Size=8.7-},{Size=6.45-8.7,Font=TeX
-(fontspec)             Gyre Pagella
-(fontspec)             Math,Style=MathScript},{Size=-6.45,Font=TeX Gyre
-(fontspec)             Pagella Math,Style=MathScriptScript}}].
+=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=Latin
+(fontspec)             Modern Math,Style=MathScript},{Size=-6,Font=Latin
+(fontspec)             Modern Math,Style=MathScriptScript}}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
-(fontspec)             - 'normal' (m/n) with NFSS spec.: <8.7->"TeX Gyre
-(fontspec)             Pagella
-(fontspec)             Math/OT:script=math;language=dflt;"<6.45-8.7>"TeX Gyre
-(fontspec)             Pagella
-(fontspec)             Math/OT:script=math;language=dflt;+ssty=0;"<-6.45>"TeX
-(fontspec)             Gyre Pagella
-(fontspec)             Math/OT:script=math;language=dflt;+ssty=1;"
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <8.5->"Latin Modern
+(fontspec)             Math/OT:script=math;language=dflt;"<6-8.5>"Latin Modern
+(fontspec)             Math/OT:script=math;language=dflt;+ssty=0;"<-6>"Latin
+(fontspec)             Modern Math/OT:script=math;language=dflt;+ssty=1;"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
 
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
 (Font)              `operators' in the math version `normal' on input line 30.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/TeXGyrePagellaMath(1)/m/n on input l
-ine 30.
+(Font)                  OT1/cmr/m/n --> TU/LatinModernMath(1)/m/n on input line
+ 30.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
 (Font)              `operators' in the math version `bold' on input line 30.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/TeXGyrePagellaMath(1)/b/n on input 
-line 30.
+(Font)                  OT1/cmr/bx/n --> TU/LatinModernMath(1)/b/n on input lin
+e 30.
 
-Package fontspec Info: TeX Gyre Pagella Math scale = 1.0001.
+Package fontspec Info: Latin Modern Math scale = 1.0001.
 
 
-Package fontspec Info: Could not resolve font "TeX Gyre Pagella Math/B" (it
+Package fontspec Info: Could not resolve font "Latin Modern Math/B" (it
 (fontspec)             probably doesn't exist).
 
 
-Package fontspec Info: TeX Gyre Pagella Math scale = 1.0001.
+Package fontspec Info: Latin Modern Math scale = 1.0001.
 
 
-Package fontspec Info: TeX Gyre Pagella Math scale = 1.0001.
+Package fontspec Info: Latin Modern Math scale = 1.0001.
 
 
-Package fontspec Info: TeX Gyre Pagella Math scale = 1.0001.
+Package fontspec Info: Latin Modern Math scale = 1.0001.
 
 
-Package fontspec Info: Font family 'TeXGyrePagellaMath(2)' created for font
-(fontspec)             'TeX Gyre Pagella Math' with options
+Package fontspec Info: Font family 'LatinModernMath(2)' created for font
+(fontspec)             'Latin Modern Math' with options
 (fontspec)             [BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script
-=Math,SizeFeatures={{Size=8.7-},{Size=6.45-8.7,Font=TeX
-(fontspec)             Gyre Pagella
-(fontspec)             Math,Style=MathScript},{Size=-6.45,Font=TeX Gyre
-(fontspec)             Pagella
+=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=Latin
+(fontspec)             Modern Math,Style=MathScript},{Size=-6,Font=Latin
+(fontspec)             Modern
 (fontspec)             Math,Style=MathScriptScript}},ScaleAgain=1.0001,FontAdju
 stment={\fontdimen
-(fontspec)             8\font =7.2pt\relax \fontdimen 9\font =4.69pt\relax
-(fontspec)             \fontdimen 10\font =4.69pt\relax \fontdimen 11\font
-(fontspec)             =6.66pt\relax \fontdimen 12\font =3.11pt\relax
-(fontspec)             \fontdimen 13\font =3.54pt\relax \fontdimen 14\font
-(fontspec)             =3.54pt\relax \fontdimen 15\font =2.96pt\relax
-(fontspec)             \fontdimen 16\font =2.32pt\relax \fontdimen 17\font
-(fontspec)             =2.32pt\relax \fontdimen 18\font =2.32pt\relax
-(fontspec)             \fontdimen 19\font =1.16pt\relax \fontdimen 22\font
+(fontspec)             8\font =6.77pt\relax \fontdimen 9\font =3.94pt\relax
+(fontspec)             \fontdimen 10\font =4.44pt\relax \fontdimen 11\font
+(fontspec)             =6.86pt\relax \fontdimen 12\font =3.45pt\relax
+(fontspec)             \fontdimen 13\font =3.63pt\relax \fontdimen 14\font
+(fontspec)             =3.63pt\relax \fontdimen 15\font =2.89pt\relax
+(fontspec)             \fontdimen 16\font =2.47pt\relax \fontdimen 17\font
+(fontspec)             =2.47pt\relax \fontdimen 18\font =2.5pt\relax
+(fontspec)             \fontdimen 19\font =2.0pt\relax \fontdimen 22\font
 (fontspec)             =2.5pt\relax \fontdimen 20\font =0pt\relax \fontdimen
 (fontspec)             21\font =0pt\relax }].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
-(fontspec)             - 'normal' (m/n) with NFSS spec.: <8.7->s*[1.0001]"TeX
-(fontspec)             Gyre Pagella
-(fontspec)             Math/OT:script=math;language=dflt;"<6.45-8.7>s*[1.0001]"
-TeX
-(fontspec)             Gyre Pagella
-(fontspec)             Math/OT:script=math;language=dflt;+ssty=0;"<-6.45>s*[1.0
-001]"TeX
-(fontspec)             Gyre Pagella
-(fontspec)             Math/OT:script=math;language=dflt;+ssty=1;"
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <8.5->s*[1.0001]"Latin Modern
+(fontspec)             Math/OT:script=math;language=dflt;"<6-8.5>s*[1.0001]"Lat
+in
+(fontspec)             Modern
+(fontspec)             Math/OT:script=math;language=dflt;+ssty=0;"<-6>s*[1.0001
+]"Latin
+(fontspec)             Modern Math/OT:script=math;language=dflt;+ssty=1;"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
 (fontspec)             and font adjustment code:
-(fontspec)             \fontdimen 8\font =7.2pt\relax \fontdimen 9\font
-(fontspec)             =4.69pt\relax \fontdimen 10\font =4.69pt\relax
-(fontspec)             \fontdimen 11\font =6.66pt\relax \fontdimen 12\font
-(fontspec)             =3.11pt\relax \fontdimen 13\font =3.54pt\relax
-(fontspec)             \fontdimen 14\font =3.54pt\relax \fontdimen 15\font
-(fontspec)             =2.96pt\relax \fontdimen 16\font =2.32pt\relax
-(fontspec)             \fontdimen 17\font =2.32pt\relax \fontdimen 18\font
-(fontspec)             =2.32pt\relax \fontdimen 19\font =1.16pt\relax
-(fontspec)             \fontdimen 22\font =2.5pt\relax \fontdimen 20\font
-(fontspec)             =0pt\relax \fontdimen 21\font =0pt\relax 
+(fontspec)             \fontdimen 8\font =6.77pt\relax \fontdimen 9\font
+(fontspec)             =3.94pt\relax \fontdimen 10\font =4.44pt\relax
+(fontspec)             \fontdimen 11\font =6.86pt\relax \fontdimen 12\font
+(fontspec)             =3.45pt\relax \fontdimen 13\font =3.63pt\relax
+(fontspec)             \fontdimen 14\font =3.63pt\relax \fontdimen 15\font
+(fontspec)             =2.89pt\relax \fontdimen 16\font =2.47pt\relax
+(fontspec)             \fontdimen 17\font =2.47pt\relax \fontdimen 18\font
+(fontspec)             =2.5pt\relax \fontdimen 19\font =2.0pt\relax \fontdimen
+(fontspec)             22\font =2.5pt\relax \fontdimen 20\font =0pt\relax
+(fontspec)             \fontdimen 21\font =0pt\relax 
 
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
 (Font)              `symbols' in the math version `normal' on input line 30.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
-(Font)                  OMS/cmsy/m/n --> TU/TeXGyrePagellaMath(2)/m/n on input 
-line 30.
+(Font)                  OMS/cmsy/m/n --> TU/LatinModernMath(2)/m/n on input lin
+e 30.
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
 (Font)              `symbols' in the math version `bold' on input line 30.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
-(Font)                  OMS/cmsy/b/n --> TU/TeXGyrePagellaMath(2)/b/n on input 
-line 30.
+(Font)                  OMS/cmsy/b/n --> TU/LatinModernMath(2)/b/n on input lin
+e 30.
 
-Package fontspec Info: TeX Gyre Pagella Math scale = 0.9999.
+Package fontspec Info: Latin Modern Math scale = 0.9999.
 
 
-Package fontspec Info: Could not resolve font "TeX Gyre Pagella Math/B" (it
+Package fontspec Info: Could not resolve font "Latin Modern Math/B" (it
 (fontspec)             probably doesn't exist).
 
 
-Package fontspec Info: TeX Gyre Pagella Math scale = 0.9999.
+Package fontspec Info: Latin Modern Math scale = 0.9999.
 
 
-Package fontspec Info: TeX Gyre Pagella Math scale = 0.9999.
+Package fontspec Info: Latin Modern Math scale = 0.9999.
 
 
-Package fontspec Info: TeX Gyre Pagella Math scale = 0.9999.
+Package fontspec Info: Latin Modern Math scale = 0.9999.
 
 
-Package fontspec Info: Font family 'TeXGyrePagellaMath(3)' created for font
-(fontspec)             'TeX Gyre Pagella Math' with options
+Package fontspec Info: Font family 'LatinModernMath(3)' created for font
+(fontspec)             'Latin Modern Math' with options
 (fontspec)             [BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script
-=Math,SizeFeatures={{Size=8.7-},{Size=6.45-8.7,Font=TeX
-(fontspec)             Gyre Pagella
-(fontspec)             Math,Style=MathScript},{Size=-6.45,Font=TeX Gyre
-(fontspec)             Pagella
+=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=Latin
+(fontspec)             Modern Math,Style=MathScript},{Size=-6,Font=Latin
+(fontspec)             Modern
 (fontspec)             Math,Style=MathScriptScript}},ScaleAgain=0.9999,FontAdju
 stment={\fontdimen
-(fontspec)             8\font =0.6pt\relax \fontdimen 9\font =1.2pt\relax
-(fontspec)             \fontdimen 10\font =1.2pt\relax \fontdimen 11\font
-(fontspec)             =1.2pt\relax \fontdimen 12\font =4.68pt\relax
+(fontspec)             8\font =0.4pt\relax \fontdimen 9\font =2.0pt\relax
+(fontspec)             \fontdimen 10\font =1.67pt\relax \fontdimen 11\font
+(fontspec)             =1.11pt\relax \fontdimen 12\font =6.0pt\relax
 (fontspec)             \fontdimen 13\font =0pt\relax }].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
-(fontspec)             - 'normal' (m/n) with NFSS spec.: <8.7->s*[0.9999]"TeX
-(fontspec)             Gyre Pagella
-(fontspec)             Math/OT:script=math;language=dflt;"<6.45-8.7>s*[0.9999]"
-TeX
-(fontspec)             Gyre Pagella
-(fontspec)             Math/OT:script=math;language=dflt;+ssty=0;"<-6.45>s*[0.9
-999]"TeX
-(fontspec)             Gyre Pagella
-(fontspec)             Math/OT:script=math;language=dflt;+ssty=1;"
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <8.5->s*[0.9999]"Latin Modern
+(fontspec)             Math/OT:script=math;language=dflt;"<6-8.5>s*[0.9999]"Lat
+in
+(fontspec)             Modern
+(fontspec)             Math/OT:script=math;language=dflt;+ssty=0;"<-6>s*[0.9999
+]"Latin
+(fontspec)             Modern Math/OT:script=math;language=dflt;+ssty=1;"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
 (fontspec)             and font adjustment code:
-(fontspec)             \fontdimen 8\font =0.6pt\relax \fontdimen 9\font
-(fontspec)             =1.2pt\relax \fontdimen 10\font =1.2pt\relax \fontdimen
-(fontspec)             11\font =1.2pt\relax \fontdimen 12\font =4.68pt\relax
-(fontspec)             \fontdimen 13\font =0pt\relax 
+(fontspec)             \fontdimen 8\font =0.4pt\relax \fontdimen 9\font
+(fontspec)             =2.0pt\relax \fontdimen 10\font =1.67pt\relax
+(fontspec)             \fontdimen 11\font =1.11pt\relax \fontdimen 12\font
+(fontspec)             =6.0pt\relax \fontdimen 13\font =0pt\relax 
 
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
 (Font)              `largesymbols' in the math version `normal' on input line 3
 0.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
-(Font)                  OMX/cmex/m/n --> TU/TeXGyrePagellaMath(3)/m/n on input 
-line 30.
+(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/m/n on input lin
+e 30.
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
 (Font)              `largesymbols' in the math version `bold' on input line 30.
 
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
-(Font)                  OMX/cmex/m/n --> TU/TeXGyrePagellaMath(3)/b/n on input 
-line 30.
+(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/b/n on input lin
+e 30.
 (/usr/share/texlive/texmf-dist/tex/latex/newunicodechar/newunicodechar.sty
 Package: newunicodechar 2018/04/08 v1.2 Defining Unicode characters
 )
@@ -474,9 +464,10 @@ Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
 (/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
 )
+(/etc/texmf/tex/latex/sandbox/graphics.cfg
 (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
-)
+))
 Package graphics Info: Driver file: xetex.def on input line 107.
 
 (/usr/share/texlive/texmf-dist/tex/latex/graphics-def/xetex.def
@@ -1839,6 +1830,129 @@ Package microtype Info: Character `⁻' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/m/n/12'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `ﬆ' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `ﬅ' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `‥' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `‼' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Unknown slot number of character
+(microtype)             `≤ (= \ensuremath {\leq })'
+(microtype)             in font encoding `TU'.
+(microtype)             Make sure it's a single character
+(microtype)             (or a number) in protrusion list
+(microtype)             `palatino-default'.
+Package microtype Info: Unknown slot number of character
+(microtype)             `≥ (= \ensuremath {\geq })'
+(microtype)             in font encoding `TU'.
+(microtype)             Make sure it's a single character
+(microtype)             (or a number) in protrusion list
+(microtype)             `palatino-default'.
+Package microtype Info: Unknown slot number of character
+(microtype)             `· (= \,\textperiodcentered \,)'
+(microtype)             in font encoding `TU'.
+(microtype)             Make sure it's a single character
+(microtype)             (or a number) in protrusion list
+(microtype)             `palatino-default'.
+Package microtype Info: Unknown slot number of character
+(microtype)             `× (= \ensuremath {\times })'
+(microtype)             in font encoding `TU'.
+(microtype)             Make sure it's a single character
+(microtype)             (or a number) in protrusion list
+(microtype)             `palatino-default'.
+Package microtype Info: Character `⁰' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Unknown slot number of character
+(microtype)             `² (= \ensuremath {^{2}})'
+(microtype)             in font encoding `TU'.
+(microtype)             Make sure it's a single character
+(microtype)             (or a number) in protrusion list
+(microtype)             `palatino-default'.
+Package microtype Info: Unknown slot number of character
+(microtype)             `³ (= \ensuremath {^{3}})'
+(microtype)             in font encoding `TU'.
+(microtype)             Make sure it's a single character
+(microtype)             (or a number) in protrusion list
+(microtype)             `palatino-default'.
+Package microtype Info: Character `⁴' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `⁵' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `⁶' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `⁷' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `⁸' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `⁹' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `₀' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Unknown slot number of character
+(microtype)             `₁ (= \ensuremath {_{1}})'
+(microtype)             in font encoding `TU'.
+(microtype)             Make sure it's a single character
+(microtype)             (or a number) in protrusion list
+(microtype)             `palatino-default'.
+Package microtype Info: Unknown slot number of character
+(microtype)             `₂ (= \ensuremath {_{2}})'
+(microtype)             in font encoding `TU'.
+(microtype)             Make sure it's a single character
+(microtype)             (or a number) in protrusion list
+(microtype)             `palatino-default'.
+Package microtype Info: Character `₃' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `₄' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `₅' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `₆' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `₇' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `₈' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `₉' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Unknown slot number of character
+(microtype)             `± (= \ensuremath {\pm })'
+(microtype)             in font encoding `TU'.
+(microtype)             Make sure it's a single character
+(microtype)             (or a number) in protrusion list
+(microtype)             `palatino-default'.
+Package microtype Info: Character `₊' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `₋' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `⁺' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `⁻' is missing
+(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `ﬆ' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/m/n/8'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `ﬅ' is missing
@@ -1963,129 +2077,6 @@ Package microtype Info: Character `⁻' is missing
 (microtype)             Ignoring protrusion settings for this character.
  (./abstract.tex
 Package microtype Info: Character `ﬆ' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `ﬅ' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `‥' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `‼' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Unknown slot number of character
-(microtype)             `≤ (= \ensuremath {\leq })'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Unknown slot number of character
-(microtype)             `≥ (= \ensuremath {\geq })'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Unknown slot number of character
-(microtype)             `· (= \,\textperiodcentered \,)'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Unknown slot number of character
-(microtype)             `× (= \ensuremath {\times })'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Character `⁰' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Unknown slot number of character
-(microtype)             `² (= \ensuremath {^{2}})'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Unknown slot number of character
-(microtype)             `³ (= \ensuremath {^{3}})'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Character `⁴' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁵' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁶' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁷' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁸' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁹' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₀' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Unknown slot number of character
-(microtype)             `₁ (= \ensuremath {_{1}})'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Unknown slot number of character
-(microtype)             `₂ (= \ensuremath {_{2}})'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Character `₃' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₄' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₅' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₆' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₇' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₈' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₉' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Unknown slot number of character
-(microtype)             `± (= \ensuremath {\pm })'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Character `₊' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₋' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁺' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁻' is missing
-(microtype)             in font `\TU/TeXGyrePagella(0)/m/n/9'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `ﬆ' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/b/n/9'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `ﬅ' is missing
@@ -2209,34 +2200,33 @@ Package microtype Info: Character `⁻' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/b/n/9'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `TeXGyrePagellaMath' (encoding: TU).
+(microtype)             `LatinModernMath' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(2)/m/n' will be
+Package microtype Info: Character `\dj ' is missing
+(microtype)             in font `\TU/LatinModernMath(1)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
 (Font)              scaled to size 9.00096pt on input line 10.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(2)/m/n' will be
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
 (Font)              scaled to size 6.00064pt on input line 10.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(2)/m/n' will be
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
 (Font)              scaled to size 5.00053pt on input line 10.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(3)/m/n' will be
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
 (Font)              scaled to size 8.99904pt on input line 10.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(3)/m/n' will be
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
 (Font)              scaled to size 5.99936pt on input line 10.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(3)/m/n' will be
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
 (Font)              scaled to size 4.99947pt on input line 10.
 )
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 197.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(2)/m/n' will be
-(Font)              scaled to size 7.40077pt on input line 197.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(2)/m/n' will be
-(Font)              scaled to size 5.50058pt on input line 197.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 197.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(3)/m/n' will be
-(Font)              scaled to size 7.3992pt on input line 197.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(3)/m/n' will be
-(Font)              scaled to size 5.4994pt on input line 197.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
+(Font)              scaled to size 10.00107pt on input line 198.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
+(Font)              scaled to size 7.00075pt on input line 198.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
+(Font)              scaled to size 9.99893pt on input line 198.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
+(Font)              scaled to size 6.99925pt on input line 198.
  (./body.tex
 Package microtype Info: Character `ﬆ' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/b/n/12'.
@@ -2603,7 +2593,7 @@ Package microtype Info: Character `⁻' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/m/it/10'.
 (microtype)             Ignoring protrusion settings for this character.
  [2]
-Underfull \hbox (badness 4647) in paragraph at lines 115--119
+Underfull \hbox (badness 4647) in paragraph at lines 112--116
 [] []\TU/TeXGyrePagella(0)/b/n/10 World model.[] \TU/TeXGyrePagella(0)/m/n/10 T
 he state model of our forecasting
  []
@@ -2732,16 +2722,16 @@ Package microtype Info: Character `⁻' is missing
 (microtype)             in font `\TU/TeXGyrePagella(1)/m/n/10'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `ﬆ' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `ﬅ' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `‥' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `‼' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Unknown slot number of character
 (microtype)             `≤ (= \ensuremath {\leq })'
@@ -2768,7 +2758,7 @@ Package microtype Info: Unknown slot number of character
 (microtype)             (or a number) in protrusion list
 (microtype)             `palatino-default'.
 Package microtype Info: Character `⁰' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Unknown slot number of character
 (microtype)             `² (= \ensuremath {^{2}})'
@@ -2783,25 +2773,25 @@ Package microtype Info: Unknown slot number of character
 (microtype)             (or a number) in protrusion list
 (microtype)             `palatino-default'.
 Package microtype Info: Character `⁴' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁵' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁶' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁷' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁸' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁹' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₀' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Unknown slot number of character
 (microtype)             `₁ (= \ensuremath {_{1}})'
@@ -2816,25 +2806,25 @@ Package microtype Info: Unknown slot number of character
 (microtype)             (or a number) in protrusion list
 (microtype)             `palatino-default'.
 Package microtype Info: Character `₃' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₄' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₅' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₆' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₇' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₈' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₉' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Unknown slot number of character
 (microtype)             `± (= \ensuremath {\pm })'
@@ -2843,28 +2833,28 @@ Package microtype Info: Unknown slot number of character
 (microtype)             (or a number) in protrusion list
 (microtype)             `palatino-default'.
 Package microtype Info: Character `₊' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₋' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁺' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁻' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7.4'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/7'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `ﬆ' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `ﬅ' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `‥' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `‼' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Unknown slot number of character
 (microtype)             `≤ (= \ensuremath {\leq })'
@@ -2891,7 +2881,7 @@ Package microtype Info: Unknown slot number of character
 (microtype)             (or a number) in protrusion list
 (microtype)             `palatino-default'.
 Package microtype Info: Character `⁰' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Unknown slot number of character
 (microtype)             `² (= \ensuremath {^{2}})'
@@ -2906,25 +2896,25 @@ Package microtype Info: Unknown slot number of character
 (microtype)             (or a number) in protrusion list
 (microtype)             `palatino-default'.
 Package microtype Info: Character `⁴' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁵' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁶' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁷' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁸' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁹' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₀' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Unknown slot number of character
 (microtype)             `₁ (= \ensuremath {_{1}})'
@@ -2939,25 +2929,25 @@ Package microtype Info: Unknown slot number of character
 (microtype)             (or a number) in protrusion list
 (microtype)             `palatino-default'.
 Package microtype Info: Character `₃' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₄' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₅' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₆' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₇' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₈' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₉' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Unknown slot number of character
 (microtype)             `± (= \ensuremath {\pm })'
@@ -2966,19 +2956,19 @@ Package microtype Info: Unknown slot number of character
 (microtype)             (or a number) in protrusion list
 (microtype)             `palatino-default'.
 Package microtype Info: Character `₊' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `₋' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁺' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `⁻' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5.5'.
+(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 
-Underfull \hbox (badness 7576) in paragraph at lines 139--146
+Underfull \hbox (badness 7468) in paragraph at lines 136--143
 \TU/TeXGyrePagella(0)/m/n/10 regular price, $[]$ the item’s usual price, and
  []
 
@@ -3229,132 +3219,9 @@ Package microtype Info: Character `⁺' is missing
 Package microtype Info: Character `⁻' is missing
 (microtype)             in font `\TU/TeXGyrePagella(1)/m/n/6'.
 (microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `ﬆ' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `ﬅ' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `‥' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `‼' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Unknown slot number of character
-(microtype)             `≤ (= \ensuremath {\leq })'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Unknown slot number of character
-(microtype)             `≥ (= \ensuremath {\geq })'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Unknown slot number of character
-(microtype)             `· (= \,\textperiodcentered \,)'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Unknown slot number of character
-(microtype)             `× (= \ensuremath {\times })'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Character `⁰' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Unknown slot number of character
-(microtype)             `² (= \ensuremath {^{2}})'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Unknown slot number of character
-(microtype)             `³ (= \ensuremath {^{3}})'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Character `⁴' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁵' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁶' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁷' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁸' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁹' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₀' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Unknown slot number of character
-(microtype)             `₁ (= \ensuremath {_{1}})'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Unknown slot number of character
-(microtype)             `₂ (= \ensuremath {_{2}})'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Character `₃' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₄' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₅' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₆' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₇' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₈' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₉' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Unknown slot number of character
-(microtype)             `± (= \ensuremath {\pm })'
-(microtype)             in font encoding `TU'.
-(microtype)             Make sure it's a single character
-(microtype)             (or a number) in protrusion list
-(microtype)             `palatino-default'.
-Package microtype Info: Character `₊' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `₋' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁺' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-Package microtype Info: Character `⁻' is missing
-(microtype)             in font `\TU/TeXGyrePagella(1)/m/n/5'.
-(microtype)             Ignoring protrusion settings for this character.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(2)/m/n' will be
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
 (Font)              scaled to size 8.00085pt on input line 11.
-LaTeX Font Info:    Font shape `TU/TeXGyrePagellaMath(3)/m/n' will be
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
 (Font)              scaled to size 7.99915pt on input line 11.
 Package microtype Info: Character `ﬆ' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/b/n/8'.
@@ -3484,7 +3351,7 @@ File: figs/fig_link.pdf Graphic file (type pdf)
 <use figs/fig_link.pdf>
 File: figs/fig_ratio.pdf Graphic file (type pdf)
 <use figs/fig_ratio.pdf>
- [4]
+ [4] [5]
 File: figs/fig_remedies.pdf Graphic file (type pdf)
 <use figs/fig_remedies.pdf>
  (./generated/tab_remedies.tex
@@ -3857,26 +3724,27 @@ Package microtype Info: Character `⁺' is missing
 Package microtype Info: Character `⁻' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
-) [5]
+)
+(./generated/tab_h2h.tex) [6]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [6]
-(./generated/tab_h2h.tex)
-Underfull \vbox (badness 1210) has occurred while \output is active []
-
-
-Underfull \vbox (badness 2368) has occurred while \output is active []
 
  [7]
-(./generated/tab_real.tex) [8] (./availability.tex [9]
+(./generated/tab_real.tex)
+Underfull \vbox (badness 5475) has occurred while \output is active []
+
+ [8]
+Underfull \vbox (badness 5050) has occurred while \output is active []
+
+
+(./availability.tex
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-) (./references.tex
+ [9]) (./references.tex
 Package microtype Info: Character `‥' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/m/it/8'.
 (microtype)             Ignoring protrusion settings for this character.
@@ -3995,13 +3863,13 @@ Package microtype Info: Character `⁻' is missing
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [10])
-Overfull \hbox (55.4481pt too wide) in paragraph at lines 462--468
+Overfull \hbox (55.4481pt too wide) in paragraph at lines 452--458
 \TU/TeXGyrePagella(0)/m/n/10 360 patients in 18 clinics over 260 days (\TU/lmtt
 /m/n/10 scripts/paper3_dosing.py\TU/TeXGyrePagella(0)/m/n/10 ).
  []
 
 (./generated/tab_dosing.tex
-Overfull \hbox (25.50888pt too wide) in paragraph at lines 9--29
+Overfull \hbox (25.94087pt too wide) in paragraph at lines 9--29
  [][] 
  []
 
@@ -4013,15 +3881,15 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 1DBAD42A304E86E1B81E6059F44E4B67;4056.
+(rerunfilecheck)             Checksum: 4C2095E39AF985D38F3F2EE945C9DEDA;4007.
  ) 
 Here is how much of TeX's memory you used:
- 22287 strings out of 476872
- 406376 string characters out of 5804585
- 1966627 words of memory out of 5000000
- 43865 multiletter control sequences out of 15000+600000
- 562872 words of font info for 105 fonts, out of 8000000 for 9000
+ 22275 strings out of 476846
+ 405555 string characters out of 5803824
+ 1958627 words of memory out of 5000000
+ 43876 multiletter control sequences out of 15000+600000
+ 561891 words of font info for 98 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 86i,13n,117p,1001b,663s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 86i,12n,117p,1001b,663s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on main.pdf (12 pages).

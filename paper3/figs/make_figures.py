@@ -248,7 +248,7 @@ def table_h2h():
 first results). Each cell: worlds in which the first model has the lower error on new plans, of all worlds (two-sided
 sign test), then the median paired difference in error (negative favours the first model) with a 95\% interval from
 a bootstrap over worlds. Base: one version of each model. Median and best: each model's median and best version on
-the held-out plans over 12 world model, 12 LightGBM and 6 log-linear versions. The kinked base comparison has 40
+the held-out plans (best is an oracle check) over 12 world model, 12 LightGBM and 6 log-linear versions. The kinked base comparison has 40
 worlds (seeds 101 to 110); the tuned comparisons have 12.}
 \label{tab:h2h}
 \footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -302,7 +302,7 @@ def table_real():
 \caption{\textbf{Real data: error on the rarest plans that were actually run} (added after the first results;
 Appendix~\ref{app:plan}). Summed absolute error over summed sales, median over the forecast origins; lower is
 better. Deep cuts: every cut deeper than the threshold (30\% or 20\%) was removed from training and the held-out
-weeks with such a cut are scored; pure: with no circular or display, so price is the only lever that changed.
+weeks with such a cut are scored; pure: no recorded display or circular support.
 Lasting moves: on the Frat, a recorded regular price 10\% or more from its last value, steady for four weeks before
 the origin and through every held-out week; on M5, a move of 5\% or more in a constructed regular price. These are
 sales that happened, not plans never run.}

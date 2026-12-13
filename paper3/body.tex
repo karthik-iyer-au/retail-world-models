@@ -24,7 +24,7 @@ then check the result on the rarest plans in three real data sets. We find:
 model.} Across all 25 versions in each world, better forecasters simulate new plans better (\linkAllMin{} to
 \linkAllMax{}, every interval above zero). Within the world model's versions, where plans follow demand, the link
 reverses (\linkBWmOne{}, \linkBWmOneCi{}).
-\item \textbf{Training the world model to learn actions does not fix it.} JEPA pretraining, a latent consistency
+\item \textbf{The action-learning variants tested do not fix it.} JEPA pretraining, a latent consistency
 check, a check seven weeks ahead and adaptation at the plan date move its error on new plans by at most 0.05.
 \item \textbf{The recorded regular price and three price rules improve it.} Without the regular price every model reads
 a lasting price move as a temporary cut. With it, and with rules that keep sales from falling as a cut deepens, let
@@ -35,19 +35,16 @@ truth lies outside them.} Given the same
 rules, a log-linear model does better still where its curve can match the truth (\errBLlShape{} in the bent world),
 and LightGBM worse (\errBLgbShape{}). In a world whose curve neither rule set can draw, the world model with the rules
 is ahead of the log-linear model with the rules in \hhBaseKWmLlWon{} of \hhBaseKWmLlN{} worlds and of LightGBM with
-the rules in \hhBaseKWmLgbWon{}, and ahead of the log-linear model with the rules in every one of twelve worlds when
-each model is tuned over its versions.
-\item \textbf{On real data the rules help the world model with deep cuts it has not seen, not with lasting price
-moves.} On pure price cuts (no circular, no display) deeper than any in training, the rules lower the world model's
-error on Breakfast at the Frat (\reFPureWm{} to \reFPureWmShape{}, lower at \rpFPureWmShapeVWmWon{} of
-\rpFPureWmShapeVWmOf{} origins) and on The Complete Journey, where it is the most accurate model (\reCPureWmShape{}
-against \reCPureLgb{} for LightGBM); on the Frat LightGBM stays slightly ahead (\reFPureLgb{}). On lasting
-regular-price moves neither the rules nor the recorded regular price help.
+the rules in \hhBaseKWmLgbWon{}. Removing the recurrent cell barely changes this.
+\item \textbf{On real data the rules help the world model with deep cuts it has not seen, but LightGBM stays
+ahead, and they do not help with lasting price moves.} On the Frat's cuts deeper than any in training with no recorded
+display or circular support, the world model's error falls from \reFPureWm{} to \reFPureWmShape{}, against
+\reFPureLgb{} for LightGBM; over all Frat cuts that deep it rises (\reFDeepWm{} to \reFDeepWmShape{}); the gain on
+The Complete Journey is within chance.
 \end{itemize}
 
-The rest of the paper sets out the stores (\S\ref{sec:data}), the models and remedies (\S\ref{sec:method}), the
-setup (\S\ref{sec:setup}) and the results (\S\ref{sec:results}). The plan for this study was fixed before any run,
-and each of the nine amendments was written before the runs it added (Appendix~\ref{app:plan}).
+The plan for this study was fixed before any run,
+and each of the ten amendments was written before the runs it added (Appendix~\ref{app:plan}).
 
 \section{Related work}\label{sec:related}
 
@@ -161,9 +158,11 @@ series' lowest-demand weeks; and no plan. On the real data, models are fitted be
 Complete Journey, four on M5) and forecast the 8 weeks after each. On the Frat and The Complete Journey every
 item-week with a cut deeper than 30\% off the regular price (about the 95th and 90th percentiles) is removed from
 training; on the Frat we repeat this at 20\%. The held-out weeks are scored on cuts deeper than the threshold, on
-the pure price cuts among them (no circular and no display, so price is the only lever that changed), on lasting
+the pure price cuts among them (no recorded display or circular support), on lasting
 regular-price moves (on the Frat, 10\% or more, steady for four weeks before the origin and through every held-out
-week; on M5, 5\% or more), and on the rest.
+week; on M5, 5\% or more), and on the rest. These are retrospective checks, not tests of what was knowable at the
+forecast date: on The Complete Journey the shelf and paid prices are reconstructed from realised transactions, and on
+M5 the regular price is a proxy in which a price held for four weeks becomes regular from the first of those weeks.
 
 \paragraph{Measures} \emph{Forecast accuracy}: item-by-store RMSSE on the merchants' own plan. \emph{Error on new
 plans}: for each held-out plan, the predicted change in sales (held-out plan minus own plan, summed) over the true
@@ -228,7 +227,7 @@ of each shape (planning strengths and seeds). 1 is right; the band marks 0.8 to 
 \label{fig:ratio}
 \end{figure*}
 
-\subsection{Training the world model to learn actions does not help}
+\subsection{The action-learning variants tested do not help}
 
 The four changes meant to make the world model learn the effect of actions leave its error on new plans where it
 was: \errLActLo{} to \errLActHi{} against \errLWm{} in the log-linear world and \errBActLo{} to \errBActHi{}
@@ -293,8 +292,9 @@ direction and whose network learns the rest, overstates it \cutsixKShape{} times
 
 \paragraph{Equal tuning} Tuned over its own versions (12 for the world model and LightGBM, six for the log-linear
 model), each model keeps its place: in the kinked world the world model with the rules is ahead of the log-linear
-model with the rules in \hhMedKWmLlWon{} of \hhMedKWmLlN{} worlds at the median version and \hhBestKWmLlWon{} of
-\hhBestKWmLlN{} at the best; in the bent world the world model with the rules is ahead of the log-linear model in only
+model with the rules in \hhMedKWmLlWon{} of \hhMedKWmLlN{} worlds at the median version, and in \hhBestKWmLlWon{} of
+\hhBestKWmLlN{} at the best, which picks each model's version on the held-out plans themselves and so is an oracle
+check, not independent tuning; in the bent world the world model with the rules is ahead of the log-linear model in only
 \hhBestBWmLlWon{} of \hhBestBWmLlN{} worlds at the best version (errors \hhBestBWmLlA{} against \hhBestBWmLlB{}).
 
 \paragraph{Without the recurrent cell (added)} With the cell that rolls the state forward under the plan removed, the
@@ -308,23 +308,20 @@ the log-linear model with the rules in \nsKLlWon{} of \nsKLlN{} kinked worlds; w
 \subsection{Real data}
 
 The generated worlds score plans never run; real data cannot. The nearest real test is the rarest plans that were
-run (Table~\ref{tab:real}), and the cleanest of these are pure price cuts deeper than any the models saw, where
-price is the only lever that changed.
+run (Table~\ref{tab:real}), and the cleanest of these are pure price cuts deeper than any the models saw, with
+no recorded display or circular support.
 
 \paragraph{Pure price cuts} The rules lower the world model's error in all three tests of pure price cuts, clearly on
 the Frat and by a margin within chance on The Complete Journey. On the Frat with cuts over
 30\% held out (\rnFPure{} item-weeks over \roFPure{} origins) it falls from \reFPureWm{} to \reFPureWmShape{}
 (difference pooled over origins \rpFPureWmShapeVWm{}, interval \rpFPureWmShapeVWmCi{} from a bootstrap over series; lower at
 \rpFPureWmShapeVWmWon{} of \rpFPureWmShapeVWmOf{} origins); with cuts over 20\% held out, from \reTPureWm{} to
-\reTPureWmShape{} (\rpTPureWmShapeVWm{}, \rpTPureWmShapeVWmCi{}; \rpTPureWmShapeVWmWon{} of
-\rpTPureWmShapeVWmOf{}); on The Complete Journey (\rnCPure{} item-weeks), from \reCPureWm{} to \reCPureWmShape{}
+\reTPureWmShape{}; on The Complete Journey (\rnCPure{} item-weeks), from \reCPureWm{} to \reCPureWmShape{}
 (\rpCPureWmShapeVWm{}, \rpCPureWmShapeVWmCi{}), where the world model with the rules is the most accurate of the
 nine models, ahead of LightGBM (difference \rpCPureWmShapeVLgb{}, \rpCPureWmShapeVLgbCi{}; \rpCPureWmShapeVLgbWon{} of
-\rpCPureWmShapeVLgbOf{} origins). On the Frat, plain LightGBM stays slightly ahead (\reFPureLgb{} and
-\reTPureLgb{}). The log-linear model with the rules is the least reliable on the Frat's deepest pure cuts
-(\reFPureLlShape{}): its curve, fitted to cuts up to 30\%, runs on past the data, as in the bent and kinked worlds,
-and the world model with the rules is far ahead of it (difference \rpFPureWmShapeVLlShape{},
-\rpFPureWmShapeVLlShapeCi{}).
+\rpCPureWmShapeVLgbOf{} origins). On the Frat, plain LightGBM stays ahead (\reFPureLgb{} and
+\reTPureLgb{}), and LightGBM with the recorded regular price is the most accurate (\reFPureLgbRr{}). The log-linear model with the rules is the least reliable on the Frat's deepest pure cuts
+(\reFPureLlShape{}): its curve, fitted to cuts up to 30\%, runs on past the data, as in the bent and kinked worlds.
 
 \paragraph{Deep cuts with a circular or display} When every deep cut is counted, most come with a circular or a
 display, which every model has seen in training, and the rules do not help: the world model's error rises (Frat:
@@ -335,8 +332,8 @@ moves (\rnFMove{} item-weeks) they raise the world model's error by \rpFMoveWmSh
 (\rpFMoveWmShapeVWmCi{}); on M5 every model lies between \reMMoveLl{} and \reMMoveWm{}. These moves are few, and the
 regular prices are recorded loosely on the Frat and constructed on M5.
 
-So the real data confirm one half of the generated result: rules about how price can act help a world model on deep
-cuts it has not seen. They do not yet confirm the other half, the recorded regular price for lasting moves.
+So the real data partly support the generated result: the rules help the world model on deep cuts without recorded
+support, though not enough to pass LightGBM, and the recorded regular price is not shown to help with lasting moves.
 
 \input{generated/tab_real}
 
@@ -370,46 +367,39 @@ model with the rules in the kinked world.
 \section{Discussion}\label{sec:discussion}
 
 The world model fails on new plans for the reason any learner fails off its data: the merchants' history never
-shows a deep cut or a lasting price move labelled as one, and where plans follow demand it shows the wrong effect. Two things help. The first is information the retailer
-already has: the recorded regular price. The second is knowledge of how price can act: more discount never loses
-sales, the gain from deeper cuts may flatten, a regular price is not a cut.
+shows a deep cut or a lasting price move labelled as one, and where plans follow demand it shows the wrong effect. Two things help: the recorded regular price, which
+the retailer already has, and rules about how price can act.
 
 The controls show where the gain comes from. The rules do most of the work, and a log-linear model given them is
 the best simulator when its curve can match the truth. The world model's own learning adds when the true curve is
 of a shape nobody wrote down: its rules fix only the direction and the split between cuts and regular prices, and
-its network learns the rest. We show this against the simpler models we tested, in one such world; it does not
-prove the same for every unknown shape.
+its network learns the rest. We show this against the simpler models tested, in one such design, not for every
+unknown shape.
 
-In the generated worlds this gives four rules for a retailer; the real data confirm the second for deep price cuts
-and do not yet confirm the first. Record the regular price and give it to the model. Give the model price rules
+In the generated worlds this gives four rules for a retailer; the real data support the second only partly and do not
+yet confirm the first. Record the regular price and give it to the model. Give the model price rules
 rather than leaving a free model to find them. Use a simple model with the rules when the shape of the price response
 is known, and test a flexible model with the rules against it when it is not. Choose between versions on held-out plans, generated or
 tested, and not on forecast accuracy, which can pick the worst simulator where plans follow demand.
 
 \section{Limitations and threats to validity}\label{sec:limits}
 
-All three worlds are generated, with price responses of our choosing. That is what lets us score plans never run,
-since the answer is known. The real-data check scores sales that happened, not plans never run, and lasting regular-price
+All three worlds are generated, with price responses of our choosing, so the answer to a plan never run is known. The real-data check scores sales that happened, not plans never run, and lasting regular-price
 moves are few in public data; a real response can
 differ from all three shapes, and real data have problems the worlds leave out (stock-outs, competitors, store
 changes). The rules in Equation~\eqref{eq:shape} assume
 sales never fall as a cut deepens; shoppers who read a very deep cut as a sign of poor quality, or shelves emptied
 by a deep cut, would break them. The 40 kinked worlds differ in seed and planning strength but share one design, so
 winning in 36 of them shows an advantage within that design, not across kinds of retail environment. The
-held-out plans move one lever at a time. Each world has 360 series and eight forecast weeks; the versions of each
-model vary three settings
-each. Equal tuning of the models with the rules covers the bent and kinked worlds, not the log-linear one. The Dominick's price
-episodes are not used, because our explanation audit reports results on them. In robotics or driving the test needs a simulator or
+held-out plans move one lever at a time. Equal tuning of the models with the rules covers the bent and kinked worlds, not the log-linear one. In robotics or driving the test needs a simulator or
 logged interventions for the known answer; we have not run it there.
 
 \section{Conclusion}\label{sec:conclusion}
 
-A world model can be tested on actions it has never seen by holding them out by design, scoring them against a known
-answer and giving its structure to simpler models. In retail and in a dosing world, forecast accuracy is a fair guide
-between kinds of model and a poor guide between versions of one world model where actions follow need. Training on
-actions does not help; the regular price and three price rules do. With them a simple model is best when its
-curve can match the response; in our kinked world the world model with the rules led the simpler models we tested.
-On real data the rules help on deep cuts, not lasting moves.\ificwm{} Code and run records are pinned to
+Holding actions out by design and scoring them against a known answer tests a world model on actions it has never
+seen. Forecast accuracy is a poor guide between versions of one world model where
+actions follow need; the regular price and three price rules help more than the action-learning variants tested; and on
+real data the rules help the world model on deep cuts without recorded support, but LightGBM stays ahead.\ificwm{} Code and run records:
 commit \texttt{e8e021d} (Appendix~\ref{sec:repro}).\fi
 
 \ificwm
@@ -441,8 +431,8 @@ replications, added equal tuning for the three models with the rules, 28 more ki
 and the statistics with the world as the unit. \emph{Amendment 5}, written before its runs at the author's request
 for a real-data check, added the tests on Breakfast at the Frat and M5; \emph{amendment 6}, after its summary
 results, added pure price cuts, clean lasting moves, the 20\% threshold and more origins; \emph{amendment 7} added The
-Complete Journey; \emph{amendment 8}, at the author's request for a second domain, added the dosing world, and \emph{amendment 9}
-the drug level built up from recent doses.
+Complete Journey; \emph{amendment 8}, at the author's request for a second domain, added the dosing world; \emph{amendment 9}
+the drug level built up from recent doses; and \emph{amendment 10} the world model without its recurrent cell.
 Each was written before the analyses it added, and every result is reported. The correlation within each model class and the cap on the error of new plans were added in the
 analysis; the cap counts a wrong sign as a twentyfold miss so the measure does not move as versions are added.
 
