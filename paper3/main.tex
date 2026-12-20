@@ -173,6 +173,13 @@
 \newif\ificwm\icwmfalse
 \ifdefined\icwmmode\icwmtrue\fi
 
+% columns fill from the top, and float pages start at the top with a fixed gap between floats
+\raggedbottom
+\makeatletter
+\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}\setlength{\@fpsep}{16pt}
+\setlength{\@dblfptop}{0pt}\setlength{\@dblfpbot}{0pt plus 1fil}\setlength{\@dblfpsep}{16pt}
+\makeatother
+
 \begin{document}
 
 % ------------------------------------------------------------ title block -
