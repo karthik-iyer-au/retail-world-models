@@ -1,7 +1,7 @@
 \begin{table*}[t]
 \centering
 \caption{\textbf{Every model and remedy in the three worlds.} Medians over the 12 worlds of each kind (four planning
-strengths, three seeds). Forecast: item-by-store RMSSE on the merchants' own plan in the held-out weeks. New plans:
+strengths, three seeds). Forecast: item-by-store RMSSE on the merchants' own plan in the held-out weeks. Lift: lift error,
 mean over the eight held-out plans of $|\log(\text{predicted change}/\text{true change})|$. Price choice: revenue
 given up by the regular-price move the model picks, \% of the best. Stock: summed absolute error of ordering to the
 forecast, over expected sales. Rows marked + change one thing in the row above; all rows after the first of each
@@ -12,9 +12,9 @@ for the versions shown.}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrrrrrrrrrrr}
 \toprule
- & \multicolumn{4}{c}{Log-linear world} & \multicolumn{4}{c}{Bent world} & \multicolumn{4}{c}{Kinked world} \\
+ & \multicolumn{4}{c}{Log-linear world} & \multicolumn{4}{c}{Flattening world} & \multicolumn{4}{c}{Kinked world} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
-Model & Forecast & New plans & Price & Stock & Forecast & New plans & Price & Stock & Forecast & New plans & Price & Stock \\
+Model & Forecast & Lift & Price & Stock & Forecast & Lift & Price & Stock & Forecast & Lift & Price & Stock \\
 \midrule
 World model & 0.362 & 1.06 & 9.5 & 0.26 & 0.475 & 1.39 & 9.6 & 0.26 & 0.544 & 0.92 & 9.5 & 0.21 \\
 \quad + JEPA pretraining & 0.364 & 1.06 & 9.5 & 0.26 & 0.471 & 1.38 & 9.6 & 0.26 &  &  &  &  \\

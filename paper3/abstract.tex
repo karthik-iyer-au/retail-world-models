@@ -1,30 +1,19 @@
 {\small
-\textbf{Abstract.} A world model is trusted to answer ``what if'': how its world responds to an action it has never
-seen. We give a test of that trust for any action-conditioned world model, in three parts: actions held out of
-training by design and scored against a known answer; whether forecast accuracy predicts accuracy on those actions;
-and the same structure given to simpler models, to separate what the structure does from what the world model
-learns. We run it in retail, where the action is a price and promotion plan: models are trained on the plans
-merchants make and asked to forecast plans held out by design: deeper cuts than any in training, lasting regular-price moves, promotions moved to quiet weeks and no
-plan at all. Across \nFits{} fitted models we find four things. First, forecast accuracy is a fair guide between
-kinds of model (rank correlation with error on new plans \linkAllMin{} to \linkAllMax{}) and a poor guide between
-versions of one world model: where merchants plan into high-demand weeks the link reverses, down to \linkBWmOne{}
-(interval \linkBWmOneCi{}). Second, the action-learning variants we tested (JEPA pretraining, a
-latent consistency check, adaptation at the plan date) leave the world model's error on new plans unchanged (\errLActLo{} to
-\errLActHi{} against \errLWm{}). Third, in the generated worlds what improves it is the recorded regular price and three price rules: sales may
-not fall as a cut deepens, the gain from deeper cuts may flatten, and a lasting regular price acts through its own
-elasticity. Given the same rules, a log-linear model is best when its curve can match the truth (error \errBLlShape{}
-against \errBShape{} for the world model with the rules and \errBLgbShape{} for LightGBM with the rules); in the one
-generated design whose curve lies outside the rules, the world model with the rules is ahead of the log-linear model
-with the rules in \hhBaseKWmLlWon{} of \hhBaseKWmLlN{} worlds (sign test $p$ \hhBaseKWmLlP{}), and removing its
-recurrent cell barely changes its error. On real data
-(Breakfast at the Frat, The Complete Journey and M5), where only rare plans that were actually run can be scored, the
-rules lower the world model's error on cuts deeper than any it saw with no recorded display or circular support
-(\reFPureWm{} to \reFPureWmShape{} on the Frat), but LightGBM without the rules is still more accurate there
-(\reFPureLgb{}); across all Frat cuts that deep the rules raise its error (\reFDeepWm{} to \reFDeepWmShape{}); the
-gain on The Complete Journey (\reCPureWm{} to \reCPureWmShape{}) is within chance; and neither the rules nor the
-recorded regular price help with lasting price moves. Fourth, a small share of random test plans helps every model a little. In a generated dosing world, a stress test in a second domain where doctors
-dose sicker patients more, the first finding repeats; the dose rules fix the sign of a higher dose's effect but not its
-size, and adding the drug level built up from recent doses lowers the world model's error (\dsShapeErr{} to
-\dsExpShapeErr{}) though it still predicts only \dsExpRatioLo{} to \dsExpRatioHi{} of the true gain where doses
-follow severity. The test carries to any domain where a world model is asked about actions outside its history.
+\textbf{Abstract.} A world model is useful when it can predict what an action will do before the action is taken. In
+retail the action is a price and promotion plan, and a buyer's typical question is what a deeper discount than any run
+before would sell. Models learn from the plans merchants actually ran, and merchants run promotions in weeks they
+already expect to be busy. A model can therefore forecast those weeks well while mistaking the busy weeks for the
+effect of the promotion. We ask whether forecast accuracy, the usual way to choose a model, picks the model that
+predicts the effect of a new plan correctly. We answer it in generated stores, where the true effect of every plan is
+known. It does not: among versions of the same world model, the most accurate forecaster can be the worst at
+predicting the effect of a new plan (rank correlation down to \linkBWmOne{}). Four learning-based remedies, among them JEPA
+pretraining and adaptation at the plan date, leave this error unchanged. Two pieces of prior
+knowledge reduce it: the regular price, which retailers already record, and three rules on how price can act. Together
+they cut the world model's error from \errBWm{} to \errBShape{} in a world where the gain from deeper cuts
+flattens. Given the same knowledge, a simple log-linear model is
+better when its fixed curve matches the true response, and the world model is better when the true curve is one the rules
+cannot represent (\hhBaseKWmLlWon{} of \hhBaseKWmLlN{} worlds, in one kinked design). Real data cannot score untried
+plans, so we score forecasts on rare offers that did run: on deep cuts without display or circular support the rules
+improve the world model, though LightGBM stays more accurate. The test, holding actions out by design and scoring them
+against a known answer, applies to any world model asked about actions outside its history.
 \par}

@@ -24,7 +24,7 @@ M = {
 PLAN_LABEL = {"deeper_50": "Cut 50%", "deeper_60": "Cut 60%", "regular_-10": "Regular $-$10%",
               "regular_-5": "Regular $-$5%", "regular_+5": "Regular +5%", "regular_+10": "Regular +10%",
               "off_pattern": "Off-pattern", "no_plan": "No plan"}
-SHAPE = {"loglinear": "log-linear world", "bent": "bent world", "kinked": "kinked world"}
+SHAPE = {"loglinear": "log-linear world", "bent": "flattening world", "kinked": "kinked world"}
 SHAPES = ("loglinear", "bent", "kinked")
 REMEDY = [  # (version, label, group)
     ("wm_d32_s2000_h26", "World model", "World model"),
@@ -84,8 +84,8 @@ def fig_link(d, L):
         ax.plot(h.rmsse, h.err_mean, mk, color=col, ms=3.4, mec="white", mew=0.4, ls="none",
                 label=model[0].upper() + model[1:])
     ax.set_xlabel("Forecast error on the merchants' plans\n(item-by-store RMSSE)")
-    ax.set_ylabel("Error on new plans")
-    ax.set_title("Bent world, planning strength 1", fontweight="normal")
+    ax.set_ylabel("Lift error on new plans")
+    ax.set_title("Flattening world, planning strength 1", fontweight="normal")
     despine(ax)
     panel_label(ax, "a")
     for ax, shape, letter in zip(axes[1:], ("loglinear", "bent"), "bc"):
@@ -105,7 +105,7 @@ def fig_link(d, L):
         ax.set_title(f"In the {SHAPE[shape]}", fontweight="normal")
         despine(ax)
         panel_label(ax, letter)
-    axes[1].set_ylabel("Rank correlation, forecast error\nwith error on new plans")
+    axes[1].set_ylabel("Rank correlation, forecast error\nwith lift error")
     h0, l0 = axes[0].get_legend_handles_labels()
     h1, l1 = axes[1].get_legend_handles_labels()
     fig.legend(h0 + h1, ["LightGBM version", "World model version", "Log-linear model"] + l1, loc="lower center",
@@ -133,7 +133,7 @@ def fig_remedies(d):
         ax.set_xlim(0, 2.8)
         ax.set_yticks(y)
         ax.set_yticklabels([lab for _, lab, _ in REMEDY])
-        ax.set_xlabel("Error on new plans")
+        ax.set_xlabel("Lift error on new plans")
         ax.set_title(f"In the {SHAPE[shape]}", fontweight="normal")
         ax.grid(axis="x")
         despine(ax)
@@ -164,7 +164,7 @@ def tables(d, L):
     tab = r"""\begin{table*}[t]
 \centering
 \caption{\textbf{Every model and remedy in the three worlds.} Medians over the 12 worlds of each kind (four planning
-strengths, three seeds). Forecast: item-by-store RMSSE on the merchants' own plan in the held-out weeks. New plans:
+strengths, three seeds). Forecast: item-by-store RMSSE on the merchants' own plan in the held-out weeks. Lift: lift error,
 mean over the eight held-out plans of $|\log(\text{predicted change}/\text{true change})|$. Price choice: revenue
 given up by the regular-price move the model picks, \% of the best. Stock: summed absolute error of ordering to the
 forecast, over expected sales. Rows marked + change one thing in the row above; all rows after the first of each
@@ -175,9 +175,9 @@ for the versions shown.}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrrrrrrrrrrr}
 \toprule
- & \multicolumn{4}{c}{Log-linear world} & \multicolumn{4}{c}{Bent world} & \multicolumn{4}{c}{Kinked world} \\
+ & \multicolumn{4}{c}{Log-linear world} & \multicolumn{4}{c}{Flattening world} & \multicolumn{4}{c}{Kinked world} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
-Model & Forecast & New plans & Price & Stock & Forecast & New plans & Price & Stock & Forecast & New plans & Price & Stock \\
+Model & Forecast & Lift & Price & Stock & Forecast & Lift & Price & Stock & Forecast & Lift & Price & Stock \\
 \midrule
 """ + "\n".join(lines) + r"""
 \bottomrule
@@ -201,11 +201,11 @@ Model & Forecast & New plans & Price & Stock & Forecast & New plans & Price & St
             rows.append(f"{SHAPE[shape].capitalize() if c == 0 else ''} & {c:g} & " + " & ".join(cells) + r" \\")
     tab = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{Does better forecasting go with better simulation?} Rank correlation, within each world, between
+\caption{\textbf{Does better forecasting go with a lower lift error?} Rank correlation, within each world, between
 forecast error on the merchants' plans and each measure (higher is worse for every measure, so a positive number
 means better forecasters are also better at it), averaged over three seeds. Bold: the 95\% bootstrap interval excludes
-zero. --: every version made the same choice, so there is nothing to rank. All versions: the test fixed in the plan (12 world model, 12 LightGBM and the log-linear model). Within a model
-class: added after the first results.}
+zero. --: every version made the same choice, so there is nothing to rank. All versions: the test fixed in the plan (12 world model, 12 LightGBM and the log-linear model). Within a kind of
+model: added after the first results.}
 \label{tab:link}
 \footnotesize\setlength{\tabcolsep}{4pt}
 \begin{adjustbox}{max width=\textwidth}
@@ -213,7 +213,7 @@ class: added after the first results.}
 \toprule
  & & \multicolumn{3}{c}{All 25 versions} & \multicolumn{3}{c}{World model versions} & \multicolumn{3}{c}{LightGBM versions} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
-World & Planning & New plans & Price choice & Stock & New plans & Price choice & Stock & New plans & Price choice & Stock \\
+World & Planning & Lift & Price choice & Stock & Lift & Price choice & Stock & Lift & Price choice & Stock \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -245,7 +245,7 @@ def table_h2h():
     tab = r"""\begin{table*}[t]
 \centering
 \caption{\textbf{The three models with the price rules, head to head, with the world as the unit} (added after the
-first results). Each cell: worlds in which the first model has the lower error on new plans, of all worlds (two-sided
+first results). Each cell: worlds in which the first model has the lower lift error on new plans, of all worlds (two-sided
 sign test), then the median paired difference in error (negative favours the first model) with a 95\% interval from
 a bootstrap over worlds. Base: one version of each model. Median and best: each model's median and best version on
 the held-out plans (best is an oracle check) over 12 world model, 12 LightGBM and 6 log-linear versions. The kinked base comparison has 40
