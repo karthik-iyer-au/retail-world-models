@@ -285,8 +285,17 @@ REAL = [("wm_d32_s2000_h26", "World model"), ("wm_rr", "\\quad + recorded regula
         ("loglinear_shape", "\\quad + price constraints")]
 
 
+def all_deep(s):
+    """real_groups.csv's Frat "deep" rows are the deep cuts WITH display or circular support (amendment 6 moved the
+    pure ones to "deep_pure"); every deep cut is read from real_alldeep.csv (scripts/paper3_real_alldeep.py)."""
+    al = pd.read_csv(RES / "real_alldeep.csv")
+    al = al[al.data == "frat"].assign(group="deep")
+    return pd.concat([s[~((s.data == "frat") & (s.group == "deep"))], al[s.columns.intersection(al.columns)]],
+                     ignore_index=True)
+
+
 def table_real():
-    s = pd.read_csv(RES / "real_groups.csv")
+    s = all_deep(pd.read_csv(RES / "real_groups.csv"))
     pr = pd.read_csv(RES / "real_pairs.csv")
     cols = [("frat", "deep"), ("frat", "deep_pure"), ("frat_d20", "deep_pure"), ("cj", "deep_pure"),
             ("frat", "clean_move"), ("m5", "regular_move")]
@@ -416,7 +425,7 @@ Strength & 0 & 0.5 & 1 & 1.5 & 0 & 0.5 & 1 & 1.5 \\
 def pct_macros():
     """Median sales error over forecast origins on the Frat (30% threshold), as a percentage to one decimal, for the
     sentences that quote the real-data result (from real_groups.csv)."""
-    g = pd.read_csv(RES / "real_groups.csv")
+    g = all_deep(pd.read_csv(RES / "real_groups.csv"))
     g = g[g.data == "frat"].set_index(["group", "version"])["abs_error"]
     names = {"wm_d32_s2000_h26": "Wm", "wm_rr": "WmRr", "wm_shape": "WmShape", "lgb_l31_r500_m20": "Lgb",
              "lgb_rr": "LgbRr", "lgb_shape": "LgbShape", "loglinear": "Ll", "loglinear_shape": "LlShape"}

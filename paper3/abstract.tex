@@ -11,7 +11,7 @@ variants we tested did not reduce the error in the predicted change; the recorde
 constraints on how price can act reduced it in simulation. With the same constraints,
 the regression was better where its curve could represent the true response, and the constrained world model was
 better in one design where it could not. Public data cannot show the change in sales for one store-week under two
-plans. On deep cuts in the Breakfast at the Frat data with no recorded display or circular support, price constraints improved the world model's
-sales forecasts, but LightGBM remained more accurate; across all deep cuts there, the constraints worsened the world
-model's forecasts. A model should be evaluated on the decision it will be used for.
+plans. On discounts deeper than any in training in the Breakfast at the Frat data, the regular price and constraints
+improved the world model's sales forecasts, but LightGBM remained more accurate, both on cuts with no recorded display
+or circular support and across all such cuts. A model should be evaluated on the decision it will be used for.
 \par}

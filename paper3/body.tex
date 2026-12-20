@@ -173,10 +173,10 @@ and \ref{tab:real}.}
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Model & Flattening world & Kinked world & Pure deep cuts & All deep cuts \\
 \midrule
-World model & \errBWm{} & \errKWm{} & \pcFPureWm{} & \textbf{\pcFDeepWm{}} \\
+World model & \errBWm{} & \errKWm{} & \pcFPureWm{} & \pcFDeepWm{} \\
 \quad + recorded regular price & \errBWmRr{} & \errKWmRr{} & \pcFPureWmRr{} & \pcFDeepWmRr{} \\
 \quad + regular price and constraints & \textbf{\errBShape{}} & \textbf{\errKShape{}} & \pcFPureWmShape{} & \pcFDeepWmShape{} \\
-LightGBM & \errBLgb{} & \errKLgb{} & \pcFPureLgb{} & \pcFDeepLgb{} \\
+LightGBM & \errBLgb{} & \errKLgb{} & \pcFPureLgb{} & \textbf{\pcFDeepLgb{}} \\
 \quad + recorded regular price & \errBLgbRr{} & \errKLgbRr{} & \textbf{\pcFPureLgbRr{}} & \pcFDeepLgbRr{} \\
 \quad + monotone constraints & \errBLgbShape{} & \errKLgbShape{} & \pcFPureLgbShape{} & \pcFDeepLgbShape{} \\
 Log-linear regression & \errBLl{} & \errKLl{} & \pcFPureLl{} & \pcFDeepLl{} \\
@@ -187,8 +187,8 @@ Log-linear regression & \errBLl{} & \errKLl{} & \pcFPureLl{} & \pcFDeepLl{} \\
 
 Table~\ref{tab:key} gathers the main comparison. In the flattening world the constrained regression has the lowest
 lift error and the constrained world model is close behind; in the kinked world the constrained world model is lowest.
-On the real data (Section~\ref{sec:real}), LightGBM is the most accurate sales forecaster on the restricted deep cuts,
-and the unconstrained world model on all deep cuts. The rest of this section explains each step.
+On the real data (Section~\ref{sec:real}), LightGBM is the most accurate sales forecaster on deep cuts, with or
+without recorded support. The rest of this section explains each step.
 
 \paragraph{Forecast accuracy and lift error} Across all 25 versions in a world, the models that forecast better also
 predict the lift better (Table~\ref{tab:link}, Figure~\ref{fig:link}): rank correlations of \linkLAllLo{} to
@@ -289,13 +289,15 @@ we report its median over origins. On The Complete Journey prices are reconstruc
 M5 a price held for four weeks becomes the regular price from the first of those weeks, so neither shows what was
 knowable at the forecast date.
 
-On the Frat's deep cuts with no recorded display or circular support, the constraints lower the world model's sales
-error from \pcFPureWm{} to \pcFPureWmShape{}, but LightGBM is more accurate at \pcFPureLgb{}, and \pcFPureLgbRr{} with
-the recorded regular price. Across all deep Frat cuts, most of which carry a display or circular, the constraints raise
-the world model's sales error from \pcFDeepWm{} to \pcFDeepWmShape{}. On The Complete Journey the change on deep cuts without such support
+On Frat discounts deeper than 30\% with no recorded display or circular support (\rnFPure{} item-weeks), the median
+sales error across eight forecast origins fell from \pcFPureWm{} to \pcFPureWmShape{} for the world model with the
+regular price and constraints; LightGBM with the regular price reached \pcFPureLgbRr{}. Across all discounts deeper
+than 30\% (\rnFDeep{} item-weeks), the world model's median error was \pcFDeepWm{} without those additions and
+\pcFDeepWmShape{} with both, against \pcFDeepLgb{} for plain LightGBM. On The Complete Journey the change on deep cuts without such support
  (\reCPureWm{} to \reCPureWmShape{}) is within chance, and on lasting regular-price moves no model gains from the
-constraints or the recorded regular price (Table~\ref{tab:real}). The real data support the simulation only on the
-narrowest subset and do not show the constrained world model to be the best sales forecaster there.
+constraints or the recorded regular price (Table~\ref{tab:real}). The real data are consistent with the simulation in direction, the
+additions lower the world model's sales error on deep cuts, but they do not show the constrained world model to be the
+best sales forecaster there.
 
 \input{generated/tab_real}
 
@@ -338,7 +340,7 @@ forecast accuracy did not reveal which world model versions did so. Scoring held
 did. In that test, constraints on how price can act fixed the predicted lift where the action-learning variants
 tested did not, and a flexible constrained model beat a constrained regression only where the regression's curve could
 not represent the response. On real deep discounts without display or circular support, LightGBM remained a more accurate sales forecaster than
-the constrained world model, and across all deep discounts the constraints made the world model worse. Evaluate the
+the constrained world model, on cuts with or without recorded support. Evaluate the
 model on the decision you will use it for.
 
 \ificwm
