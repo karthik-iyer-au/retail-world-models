@@ -5,11 +5,13 @@ merchants promote in weeks they already expect to be busy, so a model can foreca
 discount credit for the busy week. We test whether forecast accuracy picks the model that predicts the change in sales
 correctly. In generated stores, where the expected sales under any plan are known, we train a world model, LightGBM and
 a log-linear regression on the merchants' plans and score the change each predicts for plans held out of training.
-Forecast accuracy chose the right kind of model but not the right version of the world model: when plans followed
-demand, the versions that forecast best predicted the change worst. The action-learning variants we tested did not
-fix this; the recorded regular price together with constraints on how price can act did. With the same constraints,
+In simulation, forecast accuracy was more informative across model families than among versions of the same world
+model; within that family the relationship sometimes reversed when promotions followed demand. The action-learning
+variants we tested did not reduce the error in the predicted change; the recorded regular price together with
+constraints on how price can act reduced it in simulation. With the same constraints,
 the regression was better where its curve could represent the true response, and the constrained world model was
 better in one design where it could not. Public data cannot show the change in sales for one store-week under two
-plans; on rare deep discounts without display or circular support that did run, the constraints improved the world model's
-sales forecasts, but LightGBM remained more accurate. A model should be evaluated on the decision it will be used for.
+plans. on the Frat's deep cuts with no recorded display or circular support, price constraints improved the world model's
+sales forecasts, but LightGBM remained more accurate; across all deep Frat cuts, the constraints worsened the world
+model's forecasts. A model should be evaluated on the decision it will be used for.
 \par}
