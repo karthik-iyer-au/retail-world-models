@@ -84,12 +84,24 @@ regular price, a promotion, a display, the week after a planned week, and the re
 strength} sets how closely merchants' plans follow the demand shock: 0 places cuts and promotions at random, and 0.5,
 1 and 1.5 place them increasingly in busy weeks.
 
-The price response takes one of three shapes. In the \emph{log-linear world} a cut of depth $c$ multiplies sales by
-$(1-c)^{-2.5}$ and the regular price acts with elasticity $-0.5$, the regression's own form. In the \emph{flattening
-world} the gain from a cut levels off, $1 + 1.015\,(1 - e^{-c/0.15})$. In the \emph{kinked world} a cut adds nothing
-up to 10\%, sales then rise in a straight line to 1.6 times at 40\% and stay there. Each shape is generated at four
+How sales respond to a discount takes one of three shapes (Figure~\ref{fig:shapes}a), chosen so that we can tell
+whether a model does well because its own equation happens to match the truth. In the \emph{log-linear world} each 1\%
+off the price adds about 2.5\% to sales, $(1-c)^{-2.5}$ for a cut of depth $c$, so the gain keeps growing as the cut
+deepens; this is exactly the regression's equation. In the \emph{flattening world} the first discounts do most of the
+work and deeper ones add less and less, $1 + 1.015\,(1 - e^{-c/0.15})$; the regression's curve can come close to this
+shape. In the \emph{kinked world} a discount of up to 10\% does nothing, sales then rise in a straight line to 1.6 times
+at 40\% and stay there; no smooth curve of the regression's kind can follow the bend or the flat top. Each shape is generated at four
 planning strengths and three seeds; the kinked shape has 40 worlds in all, for the comparison between models. A
 further 24 worlds add random test plans in 5\% of training item-weeks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_shapes.pdf}
+\caption{\textbf{How an action moves the outcome in each generated shape.} (a) Retail: the sales multiplier of a
+temporary discount. (b) Carts: the speed a push adds each second before drag and wind. Grey: the range of actions in
+the history; dashed: the stronger actions the models are asked about. Drawn from the generators' own functions.}
+\label{fig:shapes}
+\end{figure*}
 
 \subsection{A clinic}
 
@@ -104,10 +116,12 @@ closely. The setting reuses the retail models unchanged, with the dose entering 
 240 carts, 300 steps of 0.1 seconds each. A wind the models do not see pushes each cart forward or back. An operator
 pushes with a force between 0 and 1, more often and harder when the wind is against the cart; the \emph{operator
 strength} sets how closely. Velocity changes with the push, the wind and drag, and the models see each step's
-position change from a slightly noisy sensor and the push. The push acts in one of two ways. With a \emph{linear
-push} the force adds speed in proportion and drag is linear, the regression's own form. With \emph{static friction}
-pushes below 0.1 do nothing, the effect then rises in a straight line to a push of 0.6 and stays flat, and drag grows
-with the square of the speed. In the history pushes never exceed 0.6. Each shape is generated at four operator
+position change from a slightly noisy sensor and the push. The push acts in one of two ways
+(Figure~\ref{fig:shapes}b), which play the same part as the retail shapes. With a \emph{linear push} the speed a push
+adds is in proportion to its force and drag grows in step with speed, so a linear regression has the right form. With
+\emph{static friction} a push below 0.1 does not move the cart at all, a stronger push adds speed in a straight line up
+to 0.6, a push beyond 0.6 adds nothing more, and drag grows with the square of the speed; a linear regression cannot
+follow this. In the history pushes never exceed 0.6. Each shape is generated at four operator
 strengths and three seeds; static friction has 40 worlds in all, for the comparison between models
 (Appendix~\ref{app:control}).
 
@@ -292,14 +306,7 @@ model's advantage in the kinked worlds came from a flexible model under the rule
 the recurrent cell removed it still won \nsKLlWon{} of \nsKLlN{} (Table~\ref{tab:h2h}). The ``best'' column of
 Table~\ref{tab:h2h} picks each model's version on the held-out actions themselves and is an oracle check.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figs/fig_remedies.pdf}
-\caption{\textbf{Retail: the one-way rule lowers the lift error; learning methods do not.} Lift error for every
-model and change (0 is right), median over the 12 worlds of each shape. Filled: trained on the merchants' history;
-open: with 5\% random test plans.}
-\label{fig:remedies}
-\end{figure*}
+
 
 \input{generated/tab_h2h}
 
@@ -361,15 +368,18 @@ will use it to choose, not on how well it forecasts the past.
 
 \ificwm
 
+\clearpage
 \input{references}
 
 \appendix
+\onecolumn
 \input{availability}
 \else
 \input{availability}
 \input{references}
 
 \appendix
+\onecolumn
 \fi
 
 
@@ -405,7 +415,7 @@ actions, such as many retailers' data pooled.
 
 \section{The dosing world}\label{app:dosing}
 
-360 patients in 18 clinics over 260 days (\texttt{scripts/paper3\_dosing.py}). Severity follows an AR(1) process
+360 patients in 18 clinics over 260 days (\texttt{scripts/\allowbreak paper3\_dosing.py}). Severity follows an AR(1) process
 (persistence 0.8) and multiplies the expected daily response by $e^{-0.5 s}$; the drug concentration is
 $C_t = C_{t-1} e^{-\ln 2/3} + d_t$ (half-life 3 days) and multiplies it by $1 + C/(C + 0.5)$; counts are Poisson.
 Doctors give a dose with probability $\sigma(-1.4 + k s)$, sized 10\% to 40\% of the maximum and larger when severity
@@ -444,7 +454,7 @@ true gain from a 60\% dose. With doses at random every model is close (\dsWmZero
 
 \section{The carts}\label{app:control}
 
-240 carts over 300 steps of 0.1 seconds (\texttt{scripts/paper3\_control.py}). The hidden wind $w$ follows an AR(1)
+240 carts over 300 steps of 0.1 seconds (\texttt{scripts/\allowbreak paper3\_control.py}). The hidden wind $w$ follows an AR(1)
 process (persistence 0.95, unit variance). The operator gives a push with probability $\sigma(-1 + k h)$ and of size
 $0.1 + 0.5\,\sigma(k h + \epsilon)$, $\epsilon \sim N(0, 0.5^2)$, where $h = -w$ is the headwind and $k$ the operator
 strength (0, 0.5, 1, 1.5). Velocity follows $v_{t+1} = v_t + 0.1\,(g(a) - \text{drag} + 0.5 w + \eta)$, $\eta \sim
@@ -468,12 +478,24 @@ rolled-forward state and the encoder's reading of the true history one or seven 
 
 \section{Full retail results}\label{app:retail}
 
-\begin{figure*}[t]
+Figure~\ref{fig:ratio} shows, for each retail model, where its predicted lift goes wrong; Figure~\ref{fig:remedies}
+and Table~\ref{tab:remedies} give every model and change in the three retail shapes.
+
+\begin{figure*}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_ratio.pdf}
 \caption{\textbf{Retail: each model fails on a different held-out plan.} Predicted lift over true lift for each
 held-out plan, median over the 12 worlds of each shape; 1 is right, the band marks 0.8 to 1.25, log scale.}
 \label{fig:ratio}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_remedies.pdf}
+\caption{\textbf{Retail: the one-way rule lowers the lift error; learning methods do not.} Lift error for every
+model and change (0 is right), median over the 12 worlds of each shape. Filled: trained on the merchants' history;
+open: with 5\% random test plans.}
+\label{fig:remedies}
 \end{figure*}
 
 \input{generated/tab_remedies}

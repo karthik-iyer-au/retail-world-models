@@ -75,6 +75,56 @@ def fig_ratio(d):
     save(fig, FIG / "fig_ratio.pdf")
 
 
+def fig_shapes():
+    """How an action moves the outcome in each generated shape, drawn from the generators' own functions."""
+    import sys
+    sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+    from paper3_control import actuator
+    from rwm.data.synthetic_levers import Truth, cut_factor
+    fig, axes = plt.subplots(1, 2, figsize=(FULL, 3.1))
+    c = np.linspace(0, 0.6, 241)
+    ax = axes[0]
+    ax.axvspan(0.10, 0.40, color=GRID, alpha=0.6, lw=0)
+    ax.text(0.25, 3.45, "cuts in the history", ha="center", va="top", color=MUTED, fontsize=7.5)
+    for x0 in (0.5, 0.6):
+        ax.axvline(x0, color=EDGE, lw=0.7, ls=(0, (2, 2)))
+    ax.text(0.55, 3.45, "asked\nabout", ha="center", va="top", color=MUTED, fontsize=7.5)
+    for shape, lab, col in (("loglinear", "Log-linear: each 1% off the price adds 2.5% to sales (9.9 times at 60%)", "#0072B2"),
+                            ("bent", "Flattening: early discounts do most of the work", "#009E73"),
+                            ("kinked", "Kinked: nothing below 10%, then a straight rise, flat after 40%", "#D55E00")):
+        ax.plot(c, cut_factor(1 - c, Truth(shape=shape)), color=col, lw=1.6, label=lab)
+    ax.set_ylim(0.9, 3.5)
+    ax.set_xlim(0, 0.6)
+    ax.set_xticks([0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
+    ax.set_xticklabels(["0", "10", "20", "30", "40", "50", "60"])
+    ax.set_xlabel("Discount (%)")
+    ax.set_ylabel("Sales multiplier")
+    ax.set_title("Retail stores", fontweight="normal")
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.22), fontsize=7, frameon=False, handlelength=1.4)
+    despine(ax)
+    panel_label(ax, "a")
+    ax = axes[1]
+    a = np.linspace(0, 1, 241)
+    ax.axvspan(0.1, 0.6, color=GRID, alpha=0.6, lw=0)
+    ax.text(0.35, 2.2, "pushes in the history", ha="center", va="top", color=MUTED, fontsize=7.5)
+    for x0 in (0.8, 1.0):
+        ax.axvline(x0, color=EDGE, lw=0.7, ls=(0, (2, 2)))
+    ax.text(0.9, 2.2, "asked\nabout", ha="center", va="top", color=MUTED, fontsize=7.5)
+    for shape, lab, col in (("linear", "Linear push: speed added in proportion", "#0072B2"),
+                            ("stiction", "Static friction: nothing below 0.1, flat above 0.6", "#D55E00")):
+        ax.plot(a, actuator(a, shape), color=col, lw=1.6, label=lab)
+    ax.set_ylim(0, 2.2)
+    ax.set_xlim(0, 1)
+    ax.set_xlabel("Push (share of full force)")
+    ax.set_ylabel("Speed added per second")
+    ax.set_title("Carts", fontweight="normal")
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.22), fontsize=7, frameon=False, handlelength=1.4)
+    despine(ax)
+    panel_label(ax, "b")
+    fig.tight_layout(w_pad=2.0, rect=(0, 0.0, 1, 1))
+    save(fig, FIG / "fig_shapes.pdf")
+
+
 def fig_link(d, L):
     fig, axes = plt.subplots(1, 3, figsize=(FULL, 2.6), gridspec_kw=dict(width_ratios=[1.05, 1, 1]))
     ax = axes[0]
@@ -160,8 +210,8 @@ def tables(d, L):
                 cells += [f"{r.rmsse:.3f}", f"{r.err_mean:.2f}", f"{100 * r.regular_loss:.1f}", f"{r.stock_mean:.2f}"]
             else:
                 cells += ["", "", "", ""]
-        lines.append(lab.replace("+ ", "\\quad + ") + " & " + " & ".join(cells) + r" \\")
-    tab = r"""\begin{table*}[t]
+        lines.append((("\\quad " + lab) if lab.startswith("+ ") else lab) + " & " + " & ".join(cells) + r" \\")
+    tab = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Simulation: lift error, forecast error and decision losses for every model and remedy.} Medians over the 12 worlds of each kind (four planning
 strengths, three seeds). Forecast: item-by-store RMSSE on the merchants' own plan in the held-out weeks. Lift: lift error,
@@ -199,7 +249,7 @@ Model & Forecast & Lift & Price & Stock & Forecast & Lift & Price & Stock & Fore
                         s = r"\textbf{" + s + "}"
                     cells.append(s)
             rows.append(f"{SHAPE[shape].capitalize() if c == 0 else ''} & {c:g} & " + " & ".join(cells) + r" \\")
-    tab = r"""\begin{table*}[t]
+    tab = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Does better forecasting go with a lower lift error?} Rank correlation, within each world, between
 forecast error on the merchants' plans and each measure (higher is worse for every measure, so a positive number
@@ -242,7 +292,7 @@ def table_h2h():
                 cells.append(f"{int(r.a_ahead)}/{int(r.worlds)} ({p}); {f(r.median_diff)} [{f(r.lo)}, {f(r.hi)}]")
             lab = SHAPE[shape].replace(" world", "").capitalize() if a == "world model" and b == "log-linear" else ""
             rows.append(f"{lab} & {name[a]} vs {name[b]} & " + " & ".join(cells) + r" \\")
-    tab = r"""\begin{table*}[t]
+    tab = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Simulation: the three models with the one-way rule, head to head on lift error, with the world as the unit} (added after the
 first results). Each cell: worlds in which the first model has the lower lift error on new plans, of all worlds (two-sided
@@ -306,7 +356,7 @@ def table_real():
     n = lambda data, g: f"{int(s[(s.data == data) & (s.group == g)].rows.max()):,}"
     o = lambda data, g: int(s[(s.data == data) & (s.group == g)].origins.max())
     head = " & ".join(f"{n(data, g)} / {o(data, g)}" for data, g in cols)
-    tab = r"""\begin{table*}[t]
+    tab = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Real data: sales error on the rarest plans that were actually run} (added after the first results;
 Appendix~\ref{app:plan}). Summed absolute error over summed sales, median over the forecast origins; lower is
@@ -380,7 +430,7 @@ def table_dosing():
         cells = [f"{x.loc[s_, 'err_mean']:.2f}" for s_ in (0.0, 0.5, 1.0, 1.5)] + \
                 [f"{x.loc[s_, 'ratio_dose_60']:.2f}".replace("-", "$-$") for s_ in (0.0, 0.5, 1.0, 1.5)]
         lines.append(lab + " & " + " & ".join(cells) + r" \\")
-    tab = r"""\begin{table}[t]
+    tab = r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{The dosing world} (added; Appendix~\ref{app:plan}). Medians over three seeds at each dosing strength
 (how closely doses follow severity). Rows marked drug level are given the level built up from recent doses in
@@ -397,7 +447,7 @@ Strength & 0 & 0.5 & 1 & 1.5 & 0 & 0.5 & 1 & 1.5 \\
 """ + "\n".join(lines) + r"""
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 """
     (GEN / "tab_dosing.tex").write_text(tab)
     a = L[L.versions_of == "all"]
@@ -463,7 +513,7 @@ def control():
             x = L[(L.within == within) & (L["shape"] == shape)].set_index("strength")
             cells = [f"{x.loc[k, 'rho']:.2f} ({x.loc[k, 'lo']:.2f}, {x.loc[k, 'hi']:.2f})" for k in (0.0, 0.5, 1.0, 1.5)]
             rows.append(f"{lab}, {sl} & " + " & ".join(cells).replace("-", "$-$") + r" \\")
-    (GEN / "tab_control_link.tex").write_text(r"""\begin{table*}[t]
+    (GEN / "tab_control_link.tex").write_text(r"""\begin{table*}[!htbp]
 \centering
 \caption{\textbf{Carts: does forecasting the past well go with better answers about new pushes?} Rank correlation
 between forecast error and error on new pushes over versions, within each world, averaged over three seeds, with a
@@ -583,6 +633,7 @@ def main():
     d = d[d.seed <= 103]  # seeds 104 to 110 (amendment 4) enter only the head-to-head of tab_h2h
     d = d[~d.version.str.endswith("_nostate")]  # amendment 10 enters only through nostate.csv
     L = pd.read_csv(RES / "link.csv")
+    fig_shapes()
     fig_ratio(d[d.explore == 0])
     fig_link(d[d.explore == 0], L)
     fig_remedies(d)

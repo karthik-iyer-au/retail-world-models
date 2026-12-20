@@ -3,14 +3,14 @@
 \section{Reproducibility and compute}\label{sec:repro}
 
 \texttt{make} in the paper folder rebuilds every number, table and figure from the run records, identically from a
-fresh copy of the repository; runs are \texttt{scripts/paper3\_*.py}. The \nFits{} retail and clinic fits cost about US\$135 on Modal
+fresh copy of the repository; runs are \texttt{scripts/\allowbreak paper3\_*.py}. The \nFits{} retail and clinic fits cost about US\$135 on Modal
 CPU; the \ctFits{} cart fits ran in about 50 minutes on two CPU cores (an estimate from the working session). The
 plan and its eleven amendments are in \texttt{docs/PAPER3\_PLAN.md}.
 
 \section{Data and code availability}\label{sec:avail}
 
-The three generators are \texttt{scripts/paper3\_benchmark.py} (retail stores), \texttt{scripts/paper3\_dosing.py}
-(the clinic) and \texttt{scripts/paper3\_control.py} (the carts), at \url{https://github.com/karthik-iyer-au/retail-world-models}
+The three generators are \texttt{scripts/\allowbreak paper3\_benchmark.py} (retail stores), \texttt{scripts/\allowbreak paper3\_dosing.py}
+(the clinic) and \texttt{scripts/\allowbreak paper3\_control.py} (the carts), at \url{https://github.com/karthik-iyer-au/retail-world-models}
 (branch \texttt{paper3}), with the models, the run records (\texttt{results/paper3/}) and the plan
 (\texttt{docs/PAPER3\_PLAN.md}). The retail and clinic runs are at commit \texttt{e8e021d}; the carts were added later
 (amendment 11). This manuscript is built from commit \texttt{42250b9}: \texttt{make -C paper3 icwm} at that commit
