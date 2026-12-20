@@ -34,8 +34,7 @@ new actions where they were. The history itself is misleading, and learning more
 hidden information was doing.
 
 \paragraph{3. What does fix them, and does the world model deserve the credit?} Two changes together fixed most of
-the error: giving the model the quantity the action works through (the regular price, the drug level, the cart's
-velocity), and a rule that the action can only move the outcome one way. Either alone was not enough. To see whether
+the error: giving the model the missing part of the state that the action acts through (the regular price, the drug level, the cart's velocity), and a rule that the action can only move the outcome one way. Either alone was not enough. To see whether
 the world model or the added information deserved the credit, we gave the same information and rule to the
 regression and LightGBM. The regression won in retail stores whose response matched its equation. The world model
 won where the response had a shape the regression could not follow: stores where small discounts did nothing, and
@@ -147,8 +146,7 @@ which first trains the model to predict its own internal state some periods ahea
 asks the rolled-forward state to match the state read from the true history one period ahead; the same check seven
 periods ahead; and, in retail only, adaptation at the forecast date. They were run in retail and for the carts.
 
-\paragraph{The quantity the action works through} Each setting has a quantity that decides what an action does and
-that a record can supply. In retail it is the recorded regular price, which tells a temporary cut from a new regular
+\paragraph{The missing state} Each setting has a part of the state that decides what an action does, that the history never gave the model, and that a record can supply. We call it the missing state. In retail it is the recorded regular price, which tells a temporary cut from a new regular
 price; without it every model takes the highest price of the last 12 weeks. In the clinic it is the level of drug
 built up from recent doses. For the carts it is the measured velocity. Each model is run with and without it.
 
@@ -170,9 +168,7 @@ hidden information. The person choosing actions uses both $s$ and $u$, so $a$ ca
 can lower its forecast error by using $a$ as a stand-in for $u$: it learns that discounted weeks sell more partly
 because they are busy weeks. The effect of a new action asks what happens when $a$ changes and $u$ stays the same, and
 the stand-in then gives the wrong answer. Better ways of learning the internal state still learn from the same
-history, which never separates $a$ from $u$ and never shows an action beyond the range taken. The quantity the action
-works through and the one-way rule supply what the history lacks. The same reasoning says where they fall short: if
-the outcome depends on a quantity built up from past actions that the model is not given, a rule about the current
+history, which never separates $a$ from $u$ and never shows an action beyond the range taken. The missing state and the one-way rule supply what the history lacks. The same reasoning says where they fall short: if the outcome depends on a state built up from past actions that the model is not given, a rule about the current
 action alone does not describe it.
 
 \paragraph{Statistics} Within each world, the rank correlation over versions between forecast error and error on new
@@ -180,16 +176,14 @@ actions, averaged over three seeds, with a 95\% interval from bootstrap draws of
 models count the worlds in which one has the lower error, with a two-sided sign test.
 
 \paragraph{Original design and additions} The original design was the retail study with its three models and the
-test of question 1. The learning methods, the quantity the action works through, the one-way rule, the clinic and
+test of question 1. The learning methods, the missing state, the one-way rule, the clinic and
 the carts were each added after earlier results and written into the plan before their own runs
 (Appendix~\ref{app:plan}); every result is reported.
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Learning methods leave the error on new actions where it was; the quantity the action works through
-together with the one-way rule lowers it.} Error on new actions (0 is right, 0.69 is off by a factor of two, 3.00 is a
-twentyfold miss or the wrong direction), median over the 12 worlds of each shape. Retail: the quantity is the recorded
-regular price; carts: the measured velocity. The rule rows include the quantity. Lowest in each column in bold; --:
+\caption{\textbf{Learning methods leave the error on new actions where it was; the missing state together with the one-way rule lowers it.} Error on new actions (0 is right, 0.69 is off by a factor of two, 3.00 is a
+twentyfold miss or the wrong direction), median over the 12 worlds of each shape. Missing state: the recorded regular price in retail, the measured velocity for the carts. The rule rows include the missing state. Lowest in each column in bold; --:
 not run. Full results: Tables~\ref{tab:remedies} and \ref{tab:h2h}.}
 \label{tab:key}
 \footnotesize
@@ -203,14 +197,14 @@ World model & \errBWm{} & \errKWm{} & \ctLinWm{} & \ctStiWm{} \\
 \quad + JEPA pretraining & \errBJepa{} & -- & \ctLinJepa{} & \ctStiJepa{} \\
 \quad + latent check & \errBLatent{} & -- & \ctLinLatent{} & \ctStiLatent{} \\
 \quad + latent check 7 ahead & \errBOver{} & -- & \ctLinLatentSeven{} & \ctStiLatentSeven{} \\
-\quad + quantity & \errBWmRr{} & \errKWmRr{} & \ctLinState{} & \ctStiState{} \\
-\quad + quantity and rule & \errBShape{} & \textbf{\errKShape{}} & \textbf{\ctLinRule{}} & \textbf{\ctStiRule{}} \\
+\quad + missing state & \errBWmRr{} & \errKWmRr{} & \ctLinState{} & \ctStiState{} \\
+\quad + missing state and rule & \errBShape{} & \textbf{\errKShape{}} & \textbf{\ctLinRule{}} & \textbf{\ctStiRule{}} \\
 LightGBM & \errBLgb{} & \errKLgb{} & \ctLinLgb{} & \ctStiLgb{} \\
-\quad + quantity & \errBLgbRr{} & \errKLgbRr{} & \ctLinLgbState{} & \ctStiLgbState{} \\
-\quad + quantity and rule & \errBLgbShape{} & \errKLgbShape{} & \ctLinLgbRule{} & \ctStiLgbRule{} \\
+\quad + missing state & \errBLgbRr{} & \errKLgbRr{} & \ctLinLgbState{} & \ctStiLgbState{} \\
+\quad + missing state and rule & \errBLgbShape{} & \errKLgbShape{} & \ctLinLgbRule{} & \ctStiLgbRule{} \\
 Regression & \errBLl{} & \errKLl{} & \ctLinLl{} & \ctStiLl{} \\
-\quad + quantity & \errBLlRr{} & \errKLlRr{} & \ctLinLlState{} & \ctStiLlState{} \\
-\quad + quantity and rule & \textbf{\errBLlShape{}} & \errKLlShape{} & \ctLinLlRule{} & \ctStiLlRule{} \\
+\quad + missing state & \errBLlRr{} & \errKLlRr{} & \ctLinLlState{} & \ctStiLlState{} \\
+\quad + missing state and rule & \textbf{\errBLlShape{}} & \errKLlShape{} & \ctLinLlRule{} & \ctStiLlRule{} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -264,17 +258,18 @@ the carts with static friction, JEPA pretraining and the two latent checks gave 
 \ctStiLatentSeven{} against \ctStiWm{}, and with a linear push \ctLinJepa{}, \ctLinLatent{} and \ctLinLatentSeven{}
 against \ctLinWm{} (Table~\ref{tab:key}). These methods change how the internal state is learned, not what the history
 contains, and the history holds no action beyond the range taken and nothing that separates the action from the
-hidden information. They were not run in the clinic.
+hidden information. They improve how the model learns the state it already has; they cannot add a part of the state the
+history never recorded. They were not run in the clinic.
 
 \section{What fixes the wrong answers, and does the world model deserve the credit?}\label{sec:q3}
 
-\paragraph{The quantity alone does not help} Given the recorded regular price, the retail world model picks the right
+\paragraph{The missing state alone does not help} Given the recorded regular price, the retail world model picks the right
 regular-price move but predicts almost no change in sales from it, and its lift error rises from \errBWm{} to
 \errBWmRr{}. Given the measured velocity, the cart world model is unchanged (\ctStiState{} against \ctStiWm{} with
-static friction). The regression benefits more from the added quantity (\errBLl{} to \errBLlRr{} in retail,
-\ctStiLl{} to \ctStiLlState{} for the carts), because its form already gives the quantity a sensible role.
+static friction). The regression benefits more from the added state (\errBLl{} to \errBLlRr{} in retail,
+\ctStiLl{} to \ctStiLlState{} for the carts), because its form already gives the added state a sensible role.
 
-\paragraph{The quantity with the one-way rule} Together they bring the retail world model's lift error to
+\paragraph{The missing state with the one-way rule} Together they bring the retail world model's lift error to
 \errBShape{} in the flattening world and \errKShape{} in the kinked world, with no loss in forecast accuracy
 (\fcBShape{} against \fcBWm{}), and the cart world model's error to \ctLinRule{} with a linear push and \ctStiRule{}
 with static friction. The carts' full push now goes the right way (\ctPushStiRule{} of the true change with static
@@ -284,7 +279,7 @@ through the level built up over days; given that level as well, the world model'
 \dsExpShapeErr{}, still predicting only \dsExpRatioLo{} to \dsExpRatioHi{} of the true change.
 
 \paragraph{Does the world model deserve the credit?} The world model might do well only because the rule matches the
-setting, so the regression and LightGBM were given the same quantity and rule. Where the regression's equation can
+setting, so the regression and LightGBM were given the same missing state and rule. Where the regression's equation can
 represent the truth, it was best in retail: \errLLlShape{} in the log-linear world and \errBLlShape{} in the flattening
 world, against \errLShape{} and \errBShape{} for the world model. Where it cannot, the world model won: it had the
 lower lift error in \hhBaseKWmLlWon{} of \hhBaseKWmLlN{} kinked retail worlds (sign test $p$ \hhBaseKWmLlP{}), and in
@@ -334,14 +329,12 @@ direction, but they do not show the world model with the rule to be the best sal
 The three settings tell one story. When the actions in the history were chosen using information the model does not
 see, the world model learned the chooser's habit as if it were how the world works, and in the carts and the clinic
 it got the direction of a new action wrong. Its forecasts of the history gave no warning, and better ways of learning
-from the same history did not help. What helped was information and structure from outside the history: the quantity
-the action works through and a rule for the direction of its effect. With them the world model was worth having where
+from the same history did not help. What helped was information and structure from outside the history: the missing state and a rule for the direction of its effect. With them the world model was worth having where
 the response had a shape a simple equation could not follow, and no better than a regression where it could.
 
 For anyone who plans to use a world model to choose actions, this suggests a short routine. Score candidate versions
 on held-out actions with a known answer rather than on forecast accuracy. Raise the strength with which the hidden
-information drives the actions until the answers turn wrong, to see how much the model can tolerate. Give the model
-the quantity the action works through, build in what is known about the direction of its effect, and give a simpler
+information drives the actions until the answers turn wrong, to see how much the model can tolerate. Give the model the missing state, build in what is known about the direction of its effect, and give a simpler
 model the same help before crediting the more flexible one. The generators released with this paper make each step
 possible. Ranking actions is easier than sizing them: every retail model chose which weeks to promote almost as well
 as the truth allows, while the size of a regular-price move's effect separated the models by up to \priceBWm\% of
@@ -362,8 +355,7 @@ push in most worlds is not tested; tracking the wind through its recurrent state
 
 A world model trained on actions that people chose can forecast the history well and still give the wrong answer, even
 the wrong direction, about an action that was never taken. Forecast accuracy did not reveal which versions did this,
-and JEPA pretraining and latent consistency checks did not fix it. Giving the model the quantity the action works
-through, together with a rule for the direction of its effect, did; with that help the world model beat a regression
+and JEPA pretraining and latent consistency checks did not fix it. Giving the model the missing state, together with a rule for the direction of its effect, did; with that help the world model beat a regression
 and LightGBM where the response had a shape the regression could not follow. Test a world model on the actions you
 will use it to choose, not on how well it forecasts the past.
 
@@ -459,7 +451,7 @@ strength (0, 0.5, 1, 1.5). Velocity follows $v_{t+1} = v_t + 0.1\,(g(a) - \text{
 N(0, 0.2^2)$, and position $x_{t+1} = x_t + 0.1\,v_{t+1}$. With a linear push $g(a) = 2a$ and drag is $0.6 v$; with
 static friction $g(a) = 0$ below 0.1, rising in a straight line to 1.2 at 0.6 and flat above, and drag is $0.3 v|v|$.
 The models see the position change from a sensor with noise of standard deviation 0.005 and the push; the measured
-velocity, with noise 0.05, is the added quantity. Fit on steps 1 to 280, forecast steps 281 to 288 from each cart's
+velocity, with noise 0.05, is the missing state. Fit on steps 1 to 280, forecast steps 281 to 288 from each cart's
 state at step 280; the truth uses the same wind and noise draws. The world model is an encoder GRU over the last 13
 or 26 steps, a GRU cell rolled forward under the planned pushes and a linear readout, with width 16, 32 or 64 and 500
 or 2000 training steps. With the rule, the cell no longer sees the push; the change in velocity is a sum of sigmoids

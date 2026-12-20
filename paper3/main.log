@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.12.3)  20 DEC 2026 17:31
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.12.3)  20 DEC 2026 17:35
 entering extended mode
 **main.tex
 (./main.tex
@@ -2481,7 +2481,7 @@ Package microtype Info: Character `⁻' is missing
 
 
 ]
-Underfull \hbox (badness 7238) in paragraph at lines 60--66
+Underfull \hbox (badness 7238) in paragraph at lines 59--65
 [] []\TU/TeXGyrePagella(0)/b/n/10 Learning a better internal picture (question 
 2).[]
  []
@@ -3217,7 +3217,7 @@ Package microtype Info: Character `⁻' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/m/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
 
-Underfull \hbox (badness 4429) in paragraph at lines 145--149
+Underfull \hbox (badness 4429) in paragraph at lines 144--148
 [] []\TU/TeXGyrePagella(0)/b/n/10 Learning methods.[] \TU/TeXGyrePagella(0)/m/n
 /10 Four variants change how the
  []
@@ -3470,9 +3470,9 @@ Package microtype Info: Character `⁻' is missing
 (microtype)             in font `\TU/TeXGyrePagella(1)/m/n/6'.
 (microtype)             Ignoring protrusion settings for this character.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 8.00085pt on input line 196.
+(Font)              scaled to size 8.00085pt on input line 190.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 196.
+(Font)              scaled to size 7.99915pt on input line 190.
 Package microtype Info: Character `ﬆ' is missing
 (microtype)             in font `\TU/TeXGyrePagella(0)/b/n/8'.
 (microtype)             Ignoring protrusion settings for this character.
@@ -3600,7 +3600,7 @@ Package microtype Info: Character `⁻' is missing
 File: figs/fig_link.pdf Graphic file (type pdf)
 <use figs/fig_link.pdf>
  [4]
-Underfull \vbox (badness 4621) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [5]
 File: figs/fig_remedies.pdf Graphic file (type pdf)
@@ -3743,7 +3743,7 @@ Package microtype Info: Character `⁻' is missing
 Underfull \vbox (badness 2409) has occurred while \output is active []
 
 ) [9]
-Overfull \hbox (55.4481pt too wide) in paragraph at lines 416--422
+Overfull \hbox (55.4481pt too wide) in paragraph at lines 408--414
 \TU/TeXGyrePagella(0)/m/n/10 360 patients in 18 clinics over 260 days (\TU/lmtt
 /m/n/10 scripts/paper3_dosing.py\TU/TeXGyrePagella(0)/m/n/10 ).
  []
@@ -3754,7 +3754,7 @@ Overfull \hbox (25.94087pt too wide) in paragraph at lines 9--29
  []
 
 )
-Overfull \hbox (58.1981pt too wide) in paragraph at lines 455--474
+Overfull \hbox (58.1981pt too wide) in paragraph at lines 447--466
 \TU/TeXGyrePagella(0)/m/n/10 240 carts over 300 steps of 0.1 seconds (\TU/lmtt/
 m/n/10 scripts/paper3_control.py\TU/TeXGyrePagella(0)/m/n/10 ).
  []
@@ -4029,6 +4029,6 @@ Here is how much of TeX's memory you used:
  43956 multiletter control sequences out of 15000+600000
  561899 words of font info for 99 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 86i,13n,117p,1001b,665s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 86i,12n,117p,1001b,665s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on main.pdf (13 pages).
