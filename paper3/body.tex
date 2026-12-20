@@ -26,15 +26,13 @@ questions.
 \paragraph{1. Does forecasting the past well pick the model that gets new actions right?} When past actions were
 chosen at random, yes. Once they followed the hidden information, the link weakened, and among versions of the same
 world model it sometimes reversed: the versions that forecast best gave the worst answers about new actions. The
-cart world model predicted that a full push would send the cart backwards.
+world model for the carts predicted that a full push would move the cart less far than a light one.
 
-\paragraph{2. Do the usual ways of improving a world model fix those wrong answers?} No. JEPA pretraining and latent
-consistency checks improve how a world model learns its internal picture of the world, and they left the errors on
-new actions where they were. The history itself is misleading, and learning more from it does not show what the
+\paragraph{2. Do the usual ways of improving a world model fix those wrong answers?} No. JEPA pretraining and latent consistency checks improve how a world model learns its internal picture of the world; the versions we tested did not materially reduce the errors on new actions. The history itself is misleading, and learning more from it does not show what the
 hidden information was doing.
 
 \paragraph{3. What does fix them, and does the world model deserve the credit?} Two changes together fixed most of
-the error: giving the model the missing part of the state that the action acts through (the regular price, the drug level, the cart's velocity), and a rule that the action can only move the outcome one way. Either alone was not enough. To see whether
+the error: giving the model the missing part of the state that the action acts through (the regular price, the drug level, the cart's velocity), and a rule that the action can only move the outcome one way, which we call the one-way rule. Either alone was not enough. To see whether
 the world model or the added information deserved the credit, we gave the same information and rule to the
 regression and LightGBM. The regression won in retail stores whose response matched its equation. The world model
 won where the response had a shape the regression could not follow: stores where small discounts did nothing, and
@@ -172,7 +170,7 @@ to the data. In the retail world model the price acts only through a multiplier 
 where $c$ is the cut (capped at 95\%), $r$ the recorded regular price, $\bar p$ the item's usual price, and $a_1, a_2,
 b, \gamma > 0$ are learned per item and store, so a deeper cut can never lower sales; the first term levels off and
 the second keeps growing, and the data decide how much of each. The clinic uses the same rule through the price
-columns, so a larger dose can never lower the response. In the cart world model the push enters the change in
+columns, so a larger dose can never lower the response. In the world model for the carts the push enters the change in
 velocity only through a term that cannot fall as the push rises, and drag can only oppose motion; the rest of the
 network does not see the push. The regression gets the same terms with the same signs. LightGBM cannot take these
 forms; it gets monotone constraints on the action. Appendix~\ref{app:shape} gives the details.
@@ -245,9 +243,8 @@ strength \ctWmLinkRevStrength{} with the \ctWmLinkRevShape{}, \ctWmLinkRev{} (\c
 right way at strength 1 (\ctWmLinkPosLo{} to \ctWmLinkPosHi{}). So forecast accuracy is not a dependable guide: it can
 point either way, and nothing in the forecasts says which.
 
-The wrong answers can be large. Asked what a full push of 1.0 would do, the cart world model predicted
-\ctPushLinWm{} times the true change with a linear push and \ctPushStiWm{} times with static friction: it expected the
-cart to slow down, because in its history the big pushes came when the cart barely moved. In the clinic every model
+The wrong answers can be large. Asked what a full push of 1.0 would do, the world model for the carts predicted
+\ctPushLinWm{} times the true change with a linear push and \ctPushStiWm{} times with static friction: it expected a full push to move the cart less far than the operator's own pushes, because in its history the big pushes came when the cart barely moved. In the clinic every model
 without the rule got the direction of a higher dose wrong (the world model predicted \dsWmRatio{} times the true
 change for a 60\% dose). In retail, without the recorded regular price every model read a lasting price move as a
 temporary cut (Figure~\ref{fig:ratio}).
@@ -279,32 +276,32 @@ history never recorded. They were not run in the clinic.
 
 \paragraph{The missing state alone does not help} Given the recorded regular price, the retail world model picks the right
 regular-price move but predicts almost no change in sales from it, and its lift error rises from \errBWm{} to
-\errBWmRr{}. Given the measured velocity, the cart world model is unchanged (\ctStiState{} against \ctStiWm{} with
+\errBWmRr{}. Given the measured velocity, the world model for the carts is unchanged (\ctStiState{} against \ctStiWm{} with
 static friction). The regression benefits more from the added state (\errBLl{} to \errBLlRr{} in retail,
 \ctStiLl{} to \ctStiLlState{} for the carts), because its form already gives the added state a sensible role.
 
 \paragraph{The missing state with the one-way rule} Together they bring the retail world model's lift error to
 \errBShape{} in the flattening world and \errKShape{} in the kinked world, with no loss in forecast accuracy
-(\fcBShape{} against \fcBWm{}), and the cart world model's error to \ctLinRule{} with a linear push and \ctStiRule{}
+(\fcBShape{} against \fcBWm{}), and the error of the world model for the carts to \ctLinRule{} with a linear push and \ctStiRule{}
 with static friction. The carts' full push now goes the right way (\ctPushStiRule{} of the true change with static
 friction), though the answers there remain about half the true size. In the clinic the rule fixed the direction of a
 higher dose's effect but not its size (\dsShapeRatio{} of the true change for a 60\% dose), because the drug works
 through the level built up over days; given that level as well, the world model's error fell from \dsShapeErr{} to
-\dsExpShapeErr{}, still predicting only \dsExpRatioLo{} to \dsExpRatioHi{} of the true change.
+\dsExpShapeErr{}, still predicting only \dsExpRatioLo{} to \dsExpRatioHi{} of the true change. The clinic is the case the reasoning of Section~\ref{sec:method} predicts: the rule describes the day's dose, but the response depends on a state built up from many days of doses, so a rule on the action cannot stand in for a missing state. The rule fixes direction; only the right state can fix size.
 
 \paragraph{Does the world model deserve the credit?} The world model might do well only because the rule matches the
 setting, so the regression and LightGBM were given the same missing state and rule. Where the regression's equation can
 represent the truth, it was best in retail: \errLLlShape{} in the log-linear world and \errBLlShape{} in the flattening
 world, against \errLShape{} and \errBShape{} for the world model. Where it cannot, the world model won: it had the
 lower lift error in \hhBaseKWmLlWon{} of \hhBaseKWmLlN{} kinked retail worlds (sign test $p$ \hhBaseKWmLlP{}), and in
-\ctStiLlWon{} of \ctStiLlN{} cart worlds with static friction ($p$ \ctStiLlP{}), where it also beat LightGBM in
+\ctStiLlWon{} of \ctStiLlN{} worlds of carts with static friction ($p$ \ctStiLlP{}), where it also beat LightGBM in
 \ctStiLgbWon{} of \ctStiLgbN{}. With a linear push, the regression's own form, the world model was lower in
 \ctLinLlWon{} of \ctLinLlN{} worlds ($p$ \ctLinLlP{}), so neither was clearly better there. LightGBM's monotone
 constraint was not enough: for the carts it still predicted the wrong direction for a full push (\ctPushStiLgbRule{}
 of the true change with static friction), because the push also enters through its past values. In retail the world
 model's advantage in the kinked worlds came from a flexible model under the rule, not from its recurrent state: with
 the recurrent cell removed it still won \nsKLlWon{} of \nsKLlN{} (Table~\ref{tab:h2h}). The ``best'' column of
-Table~\ref{tab:h2h} picks each model's version on the held-out actions themselves and is an oracle check.
+Table~\ref{tab:h2h} picks each model's version on the held-out actions themselves and is an oracle check. For the carts the world model with the rule also carries physical structure (position changes by velocity, drag only opposes motion), so its wins show the value of a flexible model under that structure; we did not run the carts without the recurrent cell, so they do not isolate the recurrent state.
 
 
 
@@ -355,7 +352,7 @@ one-dimensional, far simpler than the scenes that video and robot world models l
 rather than its scale. The fix leaves the carts' answers about half the true size and the clinic's further off. The
 retail result in the kinked worlds holds within one design. The held-out actions move one lever at a time. The rule
 assumes the direction of an action's effect is known; it would be wrong where shoppers read a very deep cut as a sign
-of poor quality, or where a drug harms above some dose. Why the cart world model beat the regression with a linear
+of poor quality, or where a drug harms above some dose. Why the world model for the carts beat the regression with a linear
 push in most worlds is not tested; tracking the wind through its recurrent state is one possible reason.
 
 \section{Conclusion}\label{sec:conclusion}
@@ -406,7 +403,7 @@ controls used one version of each model and versions are not independent replica
 and the statistics with the world as the unit. \emph{Amendment 5}, written before its runs to check the simulation
 result against real data, added the tests on Breakfast at the Frat and M5; \emph{amendment 6}, written after amendment 5's summary
 results and before its own runs, added pure price cuts, clean lasting moves, the 20\% threshold and more origins; \emph{amendment 7} added The
-Complete Journey; \emph{amendment 8}, to test the protocol in a second domain, added the dosing world; \emph{amendment 9}
+Complete Journey; \emph{amendment 8}, to test the protocol in a second domain, added the clinic; \emph{amendment 9}
 the drug level built up from recent doses; \emph{amendment 10} the world model without its recurrent cell; and \emph{amendment 11}, to test the findings outside retail and dosing, the carts (Appendix~\ref{app:control}). In the carts, moving the pushes to the calmest steps was replaced, before any run, by every push set to 0.15, because within eight steps the wind barely changes and that plan's true effect was close to zero.
 Each was written before the analyses it added, and every result is reported. Amendment 6 states eight origins at weeks 101 to 149; the runs used weeks 93 to 149, every 8 weeks, as the result files record. The correlation within each kind of model and the cap on the error of new plans were added in the
 analysis; the cap counts a wrong sign as a twentyfold miss so the measure does not move as versions are added.
@@ -422,7 +419,7 @@ no lower (\S\ref{sec:q2} and \S\ref{sec:q3}); both are worth revisiting with the
 actions, such as many retailers' data pooled.
 
 
-\section{The dosing world}\label{app:dosing}
+\section{The clinic}\label{app:dosing}
 
 360 patients in 18 clinics over 260 days (\texttt{scripts/\allowbreak paper3\_dosing.py}). Severity follows an AR(1) process
 (persistence 0.8) and multiplies the expected daily response by $e^{-0.5 s}$; the drug concentration is
@@ -442,7 +439,7 @@ level built up from recent doses, $\min(C, 3)/3$, in place of the day's dose, wh
 response depends on but not the severity behind the doctors' choices. The world is a test of the evaluation in a
 second domain, not a model of any drug or disease.
 
-\paragraph{Results} As a stress test of the evaluation in a second domain, not a clinical model, we ran it on a generated dosing world,
+\paragraph{Results} As a stress test of the evaluation in a second domain, not a clinical model, we ran it on a generated clinic,
 reusing the retail models with the dose in the price columns (\dsFits{} fits): patients whose severity lowers a daily response, a drug that accumulates and
 raises it along a saturating curve, and doctors who dose more when a patient is sicker, the clinical form of
 planning into demand. Higher doses than any given, a steady daily dose, doses on the mildest days and no dose are

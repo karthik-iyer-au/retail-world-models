@@ -152,8 +152,10 @@
 \titleformat{\subsection}
   {\normalfont\normalsize\bfseries\color{headtint}}{\thesubsection}{0.45em}{}
 \titlespacing*{\subsection}{0pt}{11pt plus 3pt minus 2pt}{3pt}
+% a heading that ends in a question mark gets no added full stop
+\newcommand{\addperiod}{\ifnum\spacefactor=3000 \else.\fi}
 \titleformat{\paragraph}[runin]
-  {\normalfont\bfseries\color{headtint}}{}{0pt}{}[.]
+  {\normalfont\bfseries\color{headtint}}{}{0pt}{}[\addperiod]
 \titlespacing*{\paragraph}{0pt}{6pt plus 2pt}{0.6em}
 
 % -------------------------------------------------------------- header ----

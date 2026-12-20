@@ -432,7 +432,7 @@ def table_dosing():
         lines.append(lab + " & " + " & ".join(cells) + r" \\")
     tab = r"""\begin{table*}[!htbp]
 \centering
-\caption{\textbf{The dosing world} (added; Appendix~\ref{app:plan}). Medians over three seeds at each dosing strength
+\caption{\textbf{The clinic} (added; Appendix~\ref{app:plan}). Medians over three seeds at each dosing strength
 (how closely doses follow severity). Rows marked drug level are given the level built up from recent doses in
 place of the day's dose (amendment 9). Error on new doses as in the retail study (capped at 3.00, a twentyfold miss or a
 wrong sign); predicted change over true change for every planned dose raised to 60\% of the maximum.}
@@ -473,7 +473,7 @@ Strength & 0 & 0.5 & 1 & 1.5 & 0 & 0.5 & 1 & 1.5 \\
 
 
 def control():
-    """Amendment 11: the cart world (scripts/paper3_control.py, summarised by scripts/paper3_control_analysis.py)."""
+    """Amendment 11: the carts (scripts/paper3_control.py, summarised by scripts/paper3_control_analysis.py)."""
     v = pd.read_csv(RES / "control_versions.csv")
     L = pd.read_csv(RES / "control_link.csv")
     P = pd.read_csv(RES / "control_pairs.csv").set_index(["shape", "against"])
