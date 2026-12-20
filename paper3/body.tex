@@ -3,337 +3,310 @@
 
 \section{Introduction}\label{sec:intro}
 
-A world model predicts the next state of the world from the current state and an action~\cite{lecun2022}. Its value
-lies in actions that have not been taken yet: a model that can predict their consequences can be used to choose
-between them. A model that is accurate only on the actions it was trained on cannot.
+A buyer has run discounts of up to 40\% on an item and is considering 50\%. Two questions follow. The first is how
+much stock to order if the 50\% offer runs; a forecast of sales under the chosen plan answers it. The second is
+whether to run the 50\% offer at all rather than the usual one: how much would sales change if we ran the other
+offer? That change, the \emph{lift} of one plan over another, is what the choice depends on.
 
-Retail makes this concrete. A buyer asks what a 50\% discount would sell when the item has never been cut by more than
-40\%, or what a permanent 10\% price cut would do. The models that answer are trained on the plans merchants ran, and
-those plans were not chosen at random: merchants promote in weeks they already expect to be busy. A model fitted to
-that history can forecast sales well and still attribute the busy week to the promotion. Forecasting the plans that
-were run and predicting the effect of a different plan are two different jobs, and the usual test of a model, its
-forecast accuracy, measures only the first~\cite{levine2020,damour2022}.
+A model can answer the first question well and the second badly. Merchants promote in weeks they already expect to
+be busy. A model fitted to that history sees high sales in promoted weeks, and because the busy week and the
+promotion arrive together, it can forecast those weeks accurately while giving the discount credit for sales the
+busy week would have brought anyway. Its forecasts of the plans that were run are then good, and its estimate of
+what a deeper discount or a promotion in a quiet week would add is wrong. Forecast accuracy, the usual way to choose
+a model, measures only the first~\cite{levine2020,damour2022}.
 
-This paper tests the second job directly. We generate stores in which the expected sales under any plan are known,
-train models on the plans merchants make, and ask them to predict the \emph{lift}, the change in sales a plan causes, for plans held out by design:
-deeper discounts, lasting regular-price moves, promotions moved to quiet weeks, and no plan. We call the gap between the
-predicted and the true lift the \emph{lift error}. Our world model fits the definition above: it maps the
-state of an item's sales and an action, the plan, to the sales that follow, and we use it to predict the consequences
-of plans before they are run. We compare it with LightGBM and a log-linear model, and ask four questions.
+A world model predicts the next state of the world from the current state and an action~\cite{lecun2022}. Here the
+state is an item's recent sales and plans in a store, the action is the plan for the coming weeks, and the
+prediction is sales. To compare two offers we start from the same history, change only the plan input, predict sales
+under each plan and take the difference. Being able to run two scenarios does not make the difference right. Whether
+it is right is the question of this paper.
 
-\begin{enumerate}\setlength{\itemsep}{1pt}
-\item \textbf{Does forecast accuracy pick the model that gets the lift right?} Between kinds of model, yes. Between
-versions of the world model, no: where merchants plan into busy weeks, the versions that forecast best predict the
-lift worst (rank correlation down to \linkBWmOne{}).
-\item \textbf{Does training the world model to learn actions fix this?} Not with the four variants we tested: JEPA
-pretraining, a latent consistency check, the same check seven weeks ahead and adaptation at the plan date leave the
-lift error unchanged.
-\item \textbf{What fixes it?} Prior knowledge. Given the regular price and three rules on how price can act, the world
-model's lift error falls from \errBWm{} to \errBShape{} where the gain from deeper cuts flattens, and from \errKWm{}
-to \errKShape{} where it rises in a kink.
-\item \textbf{Is the gain from the knowledge or from the world model?} The rules could win only because they match
-the worlds, so we give the same rules to the simpler models. A log-linear model with them is better when its fixed
-curve matches the true response. The world model with them is better when the true curve is one the rules cannot
-represent: it wins in \hhBaseKWmLlWon{} of \hhBaseKWmLlN{} worlds of one kinked design, with or without its recurrent
-cell. This is the case world models are for: a response whose shape nobody can write down in advance.
-\end{enumerate}
+We test it where the answer is known. In generated stores the expected sales under any plan are known, so for the
+same item, store and weeks we know the true lift of an action held out of training, such as a 50\% discount or a
+lasting price cut, over the merchant's own plan. We train a world model, LightGBM and a log-linear regression on the
+merchants' plans and score the lift each predicts (\S\ref{sec:sim}). We then run the check public data allow: sales
+forecasts on rare offers that did run (\S\ref{sec:real}).
 
-Real data cannot score a plan nobody ran. They can score sales forecasts on rare offers that did run, such as
-discounts deeper than any in a model's training data. On deep cuts without display or circular support, the rules improve the world model, though LightGBM stays more
-accurate; over all deep cuts they do not help (\S\ref{sec:real}). We therefore claim a test and what passes it in simulation, not a better
-merchant plan on real data. Appendix~\ref{app:dosing} repeats the test in a generated dosing world. The plan for this study was fixed before any run, and each of its ten amendments was
-written before the runs it added, some after earlier results (Appendix~\ref{app:plan}).
+In the generated stores, forecast accuracy chose the right kind of model but not the right version of the world
+model: when merchants planned into busy weeks, the versions that forecast best predicted the lift worst. The
+action-learning variants we tested did not fix this. Prior knowledge did: the recorded regular price together with
+constraints on how price can act. Given the same constraints, a log-linear regression was best when its curve could
+represent the true response, and the constrained world model was better in one design whose curve the regression
+could not represent, with or without its recurrent cell. On real data the constraints improved the world model's
+sales forecasts on deep discounts without display or circular support, but LightGBM stayed more accurate, and across
+all deep discounts the constraints made the world model worse. The lesson is to evaluate a model on the decision it
+will be used for, not on how well it forecasts the plans already run.
 
 \section{Related work}\label{sec:related}
 
 \paragraph{World models} Learned models of how an environment responds to actions are used to plan in games and
 control~\cite{worldmodels,planet,dreamerv3,tdmpc2}. Joint-embedding predictive architectures learn them by predicting
 in a latent space~\cite{lecun2022,ijepa,vjepa2,leworldmodel}; recent work separates the effect of an action from the
-drift of the world~\cite{dwm} and trains models to tell actions apart~\cite{adwm}. Predictive pretraining transferred to
-unseen molecular scaffolds in our earlier work~\cite{mjepa}. We ask whether these training choices make a retail
+drift of the world~\cite{dwm} and trains models to tell actions apart~\cite{adwm}. Predictive pretraining transferred
+to unseen molecular scaffolds in our earlier work~\cite{mjepa}. We ask whether such training choices make a retail
 world model right about plans outside its history.
 
 \paragraph{Retail price and promotion models} Log-linear models of sales on price, promotion and display have long
 been used to plan promotions~\cite{promocast,vanheerde2000,vanheerde2003}, with well-studied
 elasticities~\cite{hoch1995,bijmolt2005}. Machine-learning forecasters now lead on accuracy~\cite{m5accuracy,
-fildes2022,ma2016}. We use the log-linear model as the baseline a world model has to beat on new plans.
+fildes2022,ma2016}.
 
 \paragraph{Extrapolation and structure} Models fitted to logged decisions are unreliable for actions the logging
 policy rarely took~\cite{levine2020,pearl2009}, and models with equal held-out accuracy can behave very differently
 off the data~\cite{damour2022}. Monotone networks~\cite{sill1998,you2017} and physics-informed
-models~\cite{karniadakis2021} build known structure into a learned model so that it extrapolates sensibly. We give
-the same structure to every model, so its value can be separated from the world model's.
+models~\cite{karniadakis2021} build known structure into a learned model so that it extrapolates sensibly.
 
 \paragraph{Our own studies} Our forecasting study~\cite{rwm} measures accuracy on observed plans; our explanation
-audit~\cite{paper2} tests whether a model's stated lift is right. This paper reuses no result of either: its worlds,
-held-out plans and measures are new.
+audit~\cite{paper2} tests whether a model's stated lift is right. This paper reuses no result of either.
 
-\section{The test}\label{sec:test}
+\section{Simulation: did we get the change in sales right?}\label{sec:sim}
 
 \subsection{Generated stores with known answers}\label{sec:data}
 
 Each generated world has 18 stores and 20 items over 260 weeks. Weekly sales are Poisson around an expected level set
 by the item, the season, a persistent demand shock and the plan: a temporary cut below the regular price, a
-promotion, a display, the week after a planned week, and the regular price itself. The expected level under any plan
-is known, so the true effect of a plan that was never run is known exactly.
+promotion, a display, the week after a planned week, and the regular price itself. Because the expected level under
+any plan is known, the true lift of a plan that was never run is known exactly.
 
-\paragraph{Planning into busy weeks} The \emph{planning strength} sets how closely merchants' plans follow demand. A
-strength of 0 places cuts and promotions at random. Strengths 0.5, 1
-and 1.5 place them increasingly in weeks with a high demand shock, as merchants do. A model that reads the plan as the
-cause of the high sales then overstates its effect.
+\paragraph{Planning into busy weeks} The \emph{planning strength} sets how closely merchants' plans follow demand: 0
+places cuts and promotions at random; 0.5, 1 and 1.5 place them increasingly in weeks with a high demand shock.
 
-\paragraph{Three shapes of price response} The worlds differ in how sales respond to a cut of depth $c$.
-\begin{itemize}\setlength{\itemsep}{1pt}
-\item \emph{Log-linear world}: a cut multiplies sales by $(1-c)^{-2.5}$ and the regular price acts with elasticity
-$-0.5$. This is the log-linear model's own form, so that model matches the truth by construction.
-\item \emph{Flattening world}: the gain from a cut flattens, $1 + 1.015\,(1 - e^{-c/0.15})$, equal to the log-linear
-world at a 20\% cut; the regular-price response is linear in the price ratio; a promotion with a display adds less
-than the two alone.
-\item \emph{Kinked world}: a cut adds nothing up to 10\%, sales then rise in a straight line to 1.6 times at 40\% and
-stay there; the rest is as in the flattening world. No model below has this curve built in.
-\end{itemize}
-Each shape is generated at four planning strengths and three seeds, 36 worlds. A further 24 worlds add random
-\emph{test plans}, as a retailer running small experiments (``test and learn'') would: 5\% of training item-weeks get a cut of 10\% to 40\%, a promotion and a display, placed without
-regard to demand.
+\paragraph{Three shapes of price response} In the \emph{log-linear world} a cut of depth $c$ multiplies sales by
+$(1-c)^{-2.5}$ and the regular price acts with elasticity $-0.5$, the log-linear regression's own form. In the
+\emph{flattening world} the gain from a cut levels off, $1 + 1.015\,(1 - e^{-c/0.15})$, and the regular-price
+response is linear in the price ratio. In the \emph{kinked world} a cut adds nothing up to 10\%, sales then rise in a
+straight line to 1.6 times at 40\% and stay there. Each shape is generated at four planning strengths and three
+seeds, 36 worlds. A further 24 worlds add random test plans in 5\% of training item-weeks, as a retailer running small
+experiments would.
 
-\subsection{Held-out plans and the lift error}\label{sec:setup}
+\subsection{What is scored}\label{sec:setup}
 
-Models are fitted on weeks 1 to 252 and forecast weeks 253 to 260 under the merchants' own plan and under eight
-held-out plans: every planned cut deepened to 50\% and to 60\% (training cuts run from 10\% to 40\%); the regular
-price moved 5\% and 10\% down and up for the whole horizon; promotions and displays moved to each series' quietest
-weeks; and no plan.
+Models are fitted on weeks 1 to 252 and forecast weeks 253 to 260 from the same starting point under the merchant's
+own plan and under eight plans held out of training: every planned cut deepened to 50\% and to 60\% (training cuts run
+from 10\% to 40\%); the regular price moved 5\% and 10\% down and up for the whole eight weeks; promotions and displays
+moved to each item's quietest weeks; and no plan.
 
-\paragraph{Measures} \emph{Forecast error} is the item-by-store root mean squared scaled error (RMSSE) on the merchants' own plan. \emph{Lift error}
-compares, for each held-out plan, the predicted lift (sales under the held-out plan minus sales under the own plan,
-summed) with the true lift: it is $|\log|$ of their ratio, 0 when the change is right, capped at a twentyfold miss, which a wrong sign
-also counts as; we report the mean over the eight plans. \emph{Decision losses} are the revenue given up by the
-regular-price move the model picks (the \emph{price choice}), the true lift missed when it chooses which weeks to
-promote, and the error of ordering stock to its forecast.
+For each held-out plan, the model's predicted lift is its forecast of total sales under that plan minus its forecast
+under the merchant's plan, from the same starting point; the true lift is the same difference in expected sales.
+\emph{Lift error} is how far apart the two are as a ratio, regardless of direction: $|\log(\text{predicted lift} /
+\text{true lift})|$, 0 when the lift is right, capped at a twentyfold miss, which a wrong sign also counts as. We report
+its mean over the eight plans. \emph{Forecast error} is the item-by-store root mean squared scaled error (RMSSE) of
+sales under the merchant's own plan. \emph{Decision losses} are the revenue given up by the regular-price move a model
+picks, the true lift missed when it chooses which weeks to promote, and the error of ordering stock to its forecast.
 
-\paragraph{Statistics} Within each world we take the rank correlation, over 25 model versions, between forecast
-error and lift error, averaged over three seeds, with a 95\% interval from 2{,}000 bootstrap draws of versions. The
-versions share each world's data, so the seeds are the replications. Comparisons between two models take the world as
-the unit: the number of worlds in which one has the lower lift error, a two-sided sign test, and the median paired
-difference with a 95\% bootstrap interval over worlds.
+\subsection{Models and what each is given}\label{sec:method}
 
-\subsection{Models}\label{sec:method}
+\paragraph{The three models} The \emph{world model} is the state model of our forecasting study~\cite{rwm}: an encoder
+reads an item's last 13 or 26 weeks of sales and plan into a state, a recurrent cell rolls the state forward under the
+plan, and a readout gives expected sales as a baseline times a lift; twelve versions vary width, training steps and
+history. \emph{LightGBM}~\cite{lightgbm} takes the plan as features, one model per horizon week; twelve versions vary
+the trees. The \emph{log-linear regression} is a Poisson regression of sales on the series, season, log price over the
+regular price, log regular price over the series' mean, promotion, display and the week after a planned week. Without
+further information every model takes the highest price of the last 12 weeks as the regular price.
 
-\paragraph{World model} The state model of our forecasting study~\cite{rwm}. An encoder reads each item's last 13 or
-26 weeks of sales and plan into a state, a recurrent cell rolls the state forward under the plan, and a readout gives
-expected sales as a baseline times a lift. Twelve versions vary the width, training steps and history length.
+\paragraph{Original design and additions} The original design compared these three models on the held-out plans and
+tested whether forecast accuracy predicts lift error. Everything below was added after the first results, each
+addition written down before its own runs (Appendix~\ref{app:plan}).
 
-\paragraph{LightGBM} Gradient-boosted trees~\cite{lightgbm} with the plan as features, one model per horizon week.
-Twelve versions vary the leaves, rounds and minimum rows per leaf.
+\paragraph{The recorded regular price} Retailers know whether a price is a temporary cut or a new regular price. Each
+model is also run with that record (``+ recorded regular price'').
 
-\paragraph{Log-linear model} Poisson regression of sales on the series, the season, log price over the regular price,
-log regular price over the series' mean, promotion, display, both together and the week after a planned week. Without the recorded regular price (below), every model takes the highest price of the last 12 weeks as the regular
-price.
-
-\subsection{Remedies}\label{sec:remedies}
-
-Each remedy changes one thing and is given to every model it applies to. All were added after the first results
-(Appendix~\ref{app:plan}).
-
-\paragraph{Learning actions} Four variants: JEPA pretraining (500 steps on the latent loss first), a latent
-consistency check, the same check seven weeks ahead, and adaptation at the plan date.
-
-\paragraph{The recorded regular price} Retailers know whether a price is a temporary cut or a new regular price. Each model
-is also run with that record (``+ recorded regular price'').
-
-\paragraph{Price rules} In the world model the plan's price acts only through
+\paragraph{Price constraints} In the world model the plan's price acts only through a multiplier on the baseline,
 \begin{equation}\label{eq:shape}
 \log m = a_1\bigl(1 - e^{-c/b}\bigr) - a_2 \log(1-c) - \gamma \log\frac{r}{\bar p},
 \end{equation}
-where $m$ multiplies the baseline, $c$ is the cut (capped at 95\%), $r$ the recorded regular price, $\bar p$ the
-item's usual price, and $a_1, a_2, b, \gamma > 0$ are learned per item and store. The equation encodes three rules: a
-deeper cut never lowers sales; the gain from deeper cuts may flatten (first term) or keep rising (second term), as the
-data decide; and a lasting regular price acts through its own elasticity. The rest of the network sees no price, so it
-cannot learn a price effect that breaks these rules.
+where $c$ is the cut (capped at 95\%), $r$ the recorded regular price, $\bar p$ the item's usual price, and
+$a_1, a_2, b, \gamma > 0$ are learned per item and store. A deeper cut can never lower sales. The first term levels
+off at $a_1$; the second keeps growing as the cut deepens, held finite only by the 95\% cap; the data decide how much
+of each. A lasting regular price acts through its own elasticity $\gamma$. The rest of the network sees no price. The
+log-linear regression is given the same terms in place of log price, with the same signs imposed. LightGBM cannot take
+this form; it is given the recorded regular price and monotone constraints, so predicted sales cannot rise with price
+or with the regular price, and it stays flat beyond the deepest cut seen.
 
-\paragraph{The same rules in the simpler models} To separate the rules from the world model, the log-linear model
-takes Equation~\eqref{eq:shape} in place of log price (coefficients bounded to the same signs), and LightGBM takes
-monotone constraints so that predicted sales cannot rise with price or with the regular price.
+\paragraph{Other additions} Four action-learning variants of the world model: JEPA pretraining, a latent consistency
+check, the same check seven weeks ahead, and adaptation at the plan date. \emph{Split}: the world model forecasts the
+week with nothing planned and the regression gives the plan's lift. \emph{Test and learn}: every model refitted on
+the worlds with random test plans.
 
-\paragraph{Other remedies} \emph{Split the job}: the world model forecasts the week with nothing planned and the
-log-linear model with the recorded regular price gives the change the plan makes. \emph{Test and learn}: every model
-refitted on the worlds with random test plans.
+\paragraph{Statistics} Within each world, the rank correlation over 25 model versions between forecast error and lift
+error, averaged over three seeds, with a 95\% interval from bootstrap draws of versions; the seeds are the
+replications. Comparisons between two models count the worlds in which one has the lower lift error, with a two-sided
+sign test.
 
-\section{Results in simulation: did we get the lift right?}\label{sec:results}
+\subsection{Results}\label{sec:results}
 
-\subsection{Forecast accuracy picks the right kind of model, not the right version}
+\begin{table*}[t]
+\centering
+\caption{\textbf{Constraints, not more training, fix the predicted lift in simulation; on real deep discounts without
+display or circular support LightGBM stays most accurate.} Left: lift error in simulation (0 is right), median over the 12 worlds of each shape. Right:
+sales error on Breakfast at the Frat (summed absolute error over summed sales), median over eight forecast origins,
+on deep cuts with no recorded display or circular support (pure) and on all deep cuts; cuts deeper than 30\% were
+removed from training. The constrained rows all include the recorded regular price. Full results: Tables~\ref{tab:remedies}
+and \ref{tab:real}.}
+\label{tab:key}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Lift error, simulation} & \multicolumn{2}{c}{Sales error, Frat} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Flattening world & Kinked world & Pure deep cuts & All deep cuts \\
+\midrule
+World model & \errBWm{} & \errKWm{} & \pcFPureWm{} & \textbf{\pcFDeepWm{}} \\
+\quad + recorded regular price & \errBWmRr{} & \errKWmRr{} & \pcFPureWmRr{} & \pcFDeepWmRr{} \\
+\quad + regular price and constraints & \textbf{\errBShape{}} & \textbf{\errKShape{}} & \pcFPureWmShape{} & \pcFDeepWmShape{} \\
+LightGBM & \errBLgb{} & \errKLgb{} & \pcFPureLgb{} & \pcFDeepLgb{} \\
+\quad + recorded regular price & \errBLgbRr{} & \errKLgbRr{} & \textbf{\pcFPureLgbRr{}} & \pcFDeepLgbRr{} \\
+\quad + monotone constraints & \errBLgbShape{} & \errKLgbShape{} & \pcFPureLgbShape{} & \pcFDeepLgbShape{} \\
+Log-linear regression & \errBLl{} & \errKLl{} & \pcFPureLl{} & \pcFDeepLl{} \\
+\quad + regular price and constraints & \textbf{\errBLlShape{}} & \errKLlShape{} & \pcFPureLlShape{} & \pcFDeepLlShape{} \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
-Across all 25 versions in a world, the models that forecast better also predict the lift better (Table~\ref{tab:link};
-Figure~\ref{fig:link}b,c): rank correlations of \linkLAllLo{} to \linkLAllHi{} in the log-linear world and
-\linkBAllLo{} to \linkBAllHi{} in the flattening world, every interval above zero. This comes mostly from the gap
-between kinds of model: LightGBM both forecasts and predicts the lift better than the plain world model
-(Figure~\ref{fig:link}a).
+Table~\ref{tab:key} gathers the main comparison. In the flattening world the constrained regression has the lowest
+lift error and the constrained world model is close behind; in the kinked world the constrained world model is lowest.
+On the Frat's pure deep cuts LightGBM with the recorded regular price is the most accurate sales forecaster; on all
+deep cuts the unconstrained world model is. The rest of this section explains each step.
 
-Within the world model's own versions, the result depends on how merchants plan. With plans placed at random, better
-forecasters still predict the lift better (\linkLWmZero{} and \linkBWmZero{}). When plans follow demand, the relation
-reverses: \linkBWmOne{} (\linkBWmOneCi{}) in the flattening world and \linkLWmOneHalf{} (\linkLWmOneHalfCi{}) in the
-log-linear world at the strongest planning. A likely reason is that the versions that forecast best learn most from the merchants'
-plans, and when those plans follow demand they teach the wrong effect. Choosing a world model version by
-forecast accuracy can therefore choose the one that predicts the lift worst.
+\paragraph{Forecast accuracy and lift error} Across all 25 versions in a world, the models that forecast better also
+predict the lift better (Table~\ref{tab:link}, Figure~\ref{fig:link}): rank correlations of \linkLAllLo{} to
+\linkLAllHi{} in the log-linear world and \linkBAllLo{} to \linkBAllHi{} in the flattening world. This comes mostly
+from the gap between kinds of model: LightGBM both forecasts and predicts the lift better than the unconstrained world
+model. Within the world model's twelve versions the picture changes with how merchants plan. With plans placed at
+random, better forecasters still predict the lift better (\linkLWmZero{} and \linkBWmZero{}). With plans following
+demand at strength 1 in the flattening world, the relation reverses: \linkBWmOne{} (\linkBWmOneCi{}). This is a
+finding about the world model versions we tested under some planning conditions, not a general rule, but it means
+that choosing among them by forecast accuracy can choose the one that predicts the lift worst.
 
 \input{generated/tab_link}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_link.pdf}
-\caption{\textbf{Forecast error and lift error.} (a) Every version in the three flattening worlds at planning
-strength 1. (b, c) Rank correlation of forecast error with lift error within each world, averaged over three seeds,
-with 95\% bootstrap intervals, for all versions (the planned test) and within each kind of model (added).}
+\caption{\textbf{In simulation, better forecasting goes with lower lift error across kinds of model, but not within
+the world model when plans follow demand.} (a) Forecast error against lift error for every version in the three
+flattening worlds at planning strength 1. (b, c) Rank correlation of the two within each world, averaged over three
+seeds, with 95\% bootstrap intervals, for all versions (the planned test) and within each kind of model (added).}
 \label{fig:link}
 \end{figure*}
 
-\subsection{Where the models go wrong}
-
-Figure~\ref{fig:ratio} shows the predicted change over the true change for each held-out plan. Three failures stand
-out. First, every model without the recorded regular price reads a lasting regular-price move as a temporary cut: for
-a 10\% lower regular price the plain world model predicts \regdownLWm{} times the true gain, LightGBM \regdownLLgb{}
-times and the log-linear model \regdownLLl{} times. Second, LightGBM cannot extend a response beyond the prices it saw:
-it predicts \cutsixLLgb{} of the true gain from a 60\% cut. Third, the log-linear model extends its curve without
-limit: in the flattening world it predicts \cutsixBLl{} times the true gain from a 60\% cut.
+\paragraph{Where the lift goes wrong} Without the recorded regular price, every model reads a lasting regular-price
+move as a temporary cut: for a 10\% lower regular price in the log-linear world, the unconstrained world model predicts
+\regdownLWm{} times the true lift, LightGBM \regdownLLgb{} times and the regression \regdownLLl{} times
+(Figure~\ref{fig:ratio}). LightGBM cannot extend a response beyond the prices it saw (\cutsixLLgb{} of the true lift of
+a 60\% cut), and the unconstrained regression extends its curve without limit (\cutsixBLl{} times the true lift of a
+60\% cut in the flattening world).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_ratio.pdf}
-\caption{\textbf{Predicted change in sales over the true change, for each held-out plan.} Medians over the 12 worlds
-of each shape. 1 is right; the band marks 0.8 to 1.25. Log scale.}
+\caption{\textbf{In simulation, each model fails on a different held-out plan.} Predicted lift over true lift for
+each held-out plan, median over the 12 worlds of each shape; 1 is right, the band marks 0.8 to 1.25, log scale.}
 \label{fig:ratio}
 \end{figure*}
 
-\subsection{Learning actions does not reduce the lift error}
-
-The four variants meant to make the world model learn the effect of actions leave its lift error where it was:
+\paragraph{Action-learning variants} The four variants left the world model's lift error where it was:
 \errLActLo{} to \errLActHi{} against \errLWm{} in the log-linear world and \errBActLo{} to \errBActHi{} against
-\errBWm{} in the flattening world (Table~\ref{tab:remedies}, Figure~\ref{fig:remedies}). They change how the state is
-learned, not what the history contains, and the history holds no cut deeper than 40\% and no lasting price move
-labelled as one.
+\errBWm{} in the flattening world (Table~\ref{tab:remedies}). They change how the state is learned, not what the
+history contains, and the history holds no cut deeper than 40\% and no lasting price move labelled as one.
 
-\subsection{Prior knowledge reduces it}
+\paragraph{The recorded regular price alone} It fixes the regular-price decision but not the lift. The unconstrained
+world model given it picks the right price move (revenue loss \priceBWm\% to \priceBWmRr\% in the flattening world)
+but predicts almost no change in sales from it, so its lift error rises (\errBWm{} to \errBWmRr{}). The regression
+benefits more (\errBLl{} to \errBLlRr{}), because its form already gives the new input a sensible effect.
 
-\paragraph{The recorded regular price} With it, the log-linear model's lift error falls from \errLLl{} to \errLLlRr{}
-in the log-linear world and from \errBLl{} to \errBLlRr{} in the flattening world, and its regular-price choice loses
-nothing. LightGBM gains little in the log-linear world (\errLLgb{} to \errLLgbRr{}), because trees cannot extend a response beyond the regular
-prices seen. The plain world model given the regular price picks the right price move but predicts almost no change in
-sales from it, so its error in the log-linear world rises (\errLWmRr{}): an unconstrained network has no reason to give a new input a sensible
-effect.
+\paragraph{The regular price with constraints} Adding the constraints of Equation~\eqref{eq:shape} brings the world
+model's lift error to \errBShape{} in the flattening world and \errKShape{} in the kinked world, with no loss in
+forecast accuracy (\fcBShape{} against \fcBWm{}). Splitting the job and random test plans help less
+(Table~\ref{tab:remedies}).
 
-\paragraph{Price rules} Built into the world model, the rules lower its lift error from \errBWm{} to \errBShape{} in
-the flattening world and from \errKWm{} to \errKShape{} in the kinked world. It now predicts \cutsixBShape{} times the
-true gain from a 60\% cut and \regdownBShape{} times that of a 10\% lower regular price, and it forecasts the
-merchants' plans as well as before (\fcBShape{} against \fcBWm{}). In the log-linear world it learns too small a
-logarithmic term and understates the gain from a 60\% cut (\cutsixLShape{} of the truth).
+\paragraph{Constraints or world model} The constrained world model might win only because the constraints
+match the worlds, so the same constraints were given to the regression. Where the regression's curve can represent
+the truth, it is best: \errLLlShape{} in the log-linear world and \errBLlShape{} in the flattening world, against
+\errLShape{} and \errBShape{} for the constrained world model. In the kinked world, whose curve the regression cannot
+represent, the constrained world model has the lower lift error in \hhBaseKWmLlWon{} of \hhBaseKWmLlN{} worlds (sign
+test $p$ \hhBaseKWmLlP{}; median \nsKShapeB{}), and \nsKLlWon{} of \nsKLlN{} with its recurrent cell removed (median
+\nsKShapeA{}) (Table~\ref{tab:h2h}). The advantage comes from a flexible model under the
+constraints in that one design, not from its recurrent state. The 40 worlds share one design and differ in seed and
+planning strength. The ``best'' column of Table~\ref{tab:h2h} chooses each model's version on the held-out plans
+themselves and is an oracle check, not a tuning result a retailer could use.
 
-\paragraph{Splitting the job and test plans} Splitting the job lowers the lift error to \errLSplit{} in the log-linear
-world and \errBSplit{} in the flattening world, but inherits the log-linear model's curve and overstates a 60\% cut
-\cutsixBSplit{} times. Random test plans help every model a little (the world model with the rules from \errBShape{}
-to \tlShapeB{}), but they cannot show a cut deeper than the deepest tested.
+\paragraph{Decisions} Choosing which weeks to promote costs every model version at most 2.1\% of the true lift, because it needs
+only the ranking of lifts. The regular-price choice separates the models most: up to \priceBWm\% of revenue without the
+recorded regular price, under 1\% for the regression, the split and the constrained world model with it, and
+\priceLLgbRr\% for LightGBM with it.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_remedies.pdf}
-\caption{\textbf{Lift error for every model and remedy} (0 means the predicted change in sales is right). Medians
-over the 12 worlds of each shape. Filled: trained on the merchants' history; open: with 5\% random test plans. Rows
-after the first in each block, and the split rows, were added after the first results.}
+\caption{\textbf{In simulation, constraints lower the lift error; action-learning variants do not.} Lift error for
+every model and remedy (0 is right), median over the 12 worlds of each shape. Filled: trained on the merchants'
+history; open: with 5\% random test plans. All rows after the first in each block were added after the first
+results.}
 \label{fig:remedies}
 \end{figure*}
 
 \input{generated/tab_remedies}
-
-\subsection{The knowledge or the world model?}
-
-The world model with the rules might win only because the rules match the worlds. Giving the same rules to the simpler
-models tests this (Table~\ref{tab:remedies}, Figure~\ref{fig:remedies}).
-
-Where the rules can draw the true curve, the log-linear model with the rules is best: lift error \errLLlShape{} in the
-log-linear world and \errBLlShape{} in the flattening world, against \errLShape{} and \errBShape{} for the world model
-with the rules, which is ahead in only \shapeBeatsLlB{} of twelve flattening worlds. LightGBM with the rules gets deep
-cuts right in the flattening world but still cannot carry a lasting regular-price move beyond the prices it saw
-(lift error \errBLgbShape{}).
-
-In the kinked world, whose curve neither the rules nor the log-linear form can draw, the order reverses. The world
-model with the rules is ahead of the log-linear model with the rules in \hhBaseKWmLlWon{} of \hhBaseKWmLlN{} worlds
-(sign test $p$ \hhBaseKWmLlP{}) and of LightGBM with the rules in \hhBaseKWmLgbWon{} of \hhBaseKWmLgbN{}
-(Table~\ref{tab:h2h}). The log-linear model must bend its fixed
-curve to the kink and overstates a 60\% cut \cutsixKLlShape{} times; the world model, whose rules fix only the
-direction, overstates it \cutsixKShape{} times. The 40 kinked worlds differ in seed and planning strength but share
-one design.
-
-Two checks bound this result. \emph{Tuning}: at each model's median version the world model with the rules is still
-ahead of the log-linear model with the rules in \hhMedKWmLlWon{} of \hhMedKWmLlN{} kinked worlds; the ``best''
-column of Table~\ref{tab:h2h} picks versions on the held-out plans themselves and is an oracle check only.
-\emph{Recurrence (added)}: with the recurrent cell removed, so that each week is read from the encoded history and that
-week's plan, the world model with the rules has a median lift error of \nsKShapeA{} against \nsKShapeB{} with it, over the
-\hhBaseKWmLlN{} kinked worlds, and is still ahead of the log-linear model with the rules in \nsKLlWon{} of \nsKLlN{} worlds. The advantage comes from a flexible
-network constrained by the rules; it cannot be attributed to the recurrent state.
-
 \input{generated/tab_h2h}
 
-\paragraph{Decisions} Decision losses follow the lift error (Table~\ref{tab:remedies}). The regular-price choice
-separates the models most: up to \priceBWm\% of revenue is given up without the recorded regular price, and under 1\% by
-the log-linear, split and rule-based world models that use it; LightGBM still gives up \priceLLgbRr\% with it. Choosing which weeks to promote costs every model 2\% or less of the true lift, because it
-needs only the ranking of lifts, which every model gets roughly right.
+\section{Real data: did we forecast sales on rare offers that actually ran?}\label{sec:real}
 
-\section{Real data: did we predict sales on rare offers?}\label{sec:real}
+Public data never show the sales of one store-week under two plans, so they cannot give the true lift of a plan. They
+can show whether a model forecasts sales well on rare offers that did run, such as discounts deeper than any in its
+training data. This is a retrospective test of sales prediction, not a measure of causal lift or of a better plan. It
+was added after the simulation results (Appendix~\ref{app:plan}).
 
-Real data cannot score a plan nobody ran, because the sales under that plan were never observed. What they can score
-is the sales forecast on rare offers that did run. This check was added after the simulation results (Appendix~\ref{app:plan}). We use three public data sets: Breakfast at the
-Frat~\cite{frat} (77 stores, 55 items, 156 weeks, with the regular price recorded each week), The Complete
-Journey~\cite{completejourney} (756 food and household products summed over stores, with the shelf price before the
-loyalty discount as the regular price) and M5~\cite{m5accuracy} (one department in three stores, with a regular price
-constructed from the prices).
+We use Breakfast at the Frat~\cite{frat} (77 stores, 55 items, 156 weeks, regular price recorded each week), The
+Complete Journey~\cite{completejourney} (756 food and household products summed over stores, with the shelf price
+before the loyalty discount as the regular price) and M5~\cite{m5accuracy} (one department in three stores, with a
+regular price constructed from the prices). Models are fitted before each forecast origin (Frat: weeks 93 to 149,
+every 8 weeks; The Complete Journey: weeks 63 to 95; M5: 32 to 8 weeks before the end) and forecast the next 8 weeks.
+On the Frat and The Complete Journey every item-week with a cut deeper than 30\% is removed from training, so those
+cuts are new to every model. \emph{Sales error} is absolute error summed over the item-weeks scored, over actual sales;
+we report its median over origins. On The Complete Journey prices are reconstructed from realised transactions, and on
+M5 a price held for four weeks becomes the regular price from the first of those weeks, so neither shows what was
+knowable at the forecast date.
 
-\paragraph{Setup} Models are fitted before each of several forecast origins (eight on the Frat, five on The
-Complete Journey, four on M5) and forecast the following 8 weeks. On the Frat and The Complete Journey, every item-week
-with a cut deeper than 30\% (about the 95th and 90th percentiles) is removed from training, so those cuts are new to
-every model. The measure is the \emph{sales error}: absolute error summed over the item-weeks scored, over actual
-sales. We score \emph{pure} deep cuts (deeper than 30\%, with no recorded display or circular support), all deep cuts,
-and lasting regular-price moves. These are retrospective checks: on The Complete Journey prices are reconstructed from
-realised transactions, and on M5 a price held for four weeks becomes the regular price from the first of those weeks.
-
-\paragraph{Results} On the Frat's pure deep cuts the rules lower the world model's sales error from \reFPureWm{} to
-\reFPureWmShape{}, but LightGBM is more accurate (\reFPureLgb{}). Over all deep cuts, most of which carry a display or
-circular, the rules raise the world model's error (\reFDeepWm{} to \reFDeepWmShape{}). On The Complete Journey the gain
-on pure deep cuts is within chance, and on lasting regular-price moves neither the rules nor the recorded regular price
-help (Table~\ref{tab:real}). The real data therefore support the simulation only partly: the rules help the world model
-on pure deep cuts it has not seen, not enough to pass LightGBM, and not on deep cuts as a whole.
+On the Frat's deep cuts with no recorded display or circular support, the constraints lower the world model's sales
+error from \pcFPureWm{} to \pcFPureWmShape{}, but LightGBM is more accurate at \pcFPureLgb{}, and \pcFPureLgbRr{} with
+the recorded regular price. Across all deep Frat cuts, most of which carry a display or circular, the constraints raise
+the world model's sales error from \pcFDeepWm{} to \pcFDeepWmShape{}. On The Complete Journey the change on pure deep
+cuts (\reCPureWm{} to \reCPureWmShape{}) is within chance, and on lasting regular-price moves no model gains from the
+constraints or the recorded regular price (Table~\ref{tab:real}). The real data support the simulation only on the
+narrowest subset and do not show the constrained world model to be the best sales forecaster there.
 
 \input{generated/tab_real}
 
 \section{Discussion}\label{sec:discussion}
 
-The world model fails on new plans for the reason any learner fails off its data. The merchants' history never shows
-a deep cut or a lasting price move labelled as one, and where plans follow demand it shows the wrong effect. More
-training on the same history cannot supply what the history does not contain. Prior knowledge can: the regular price,
-which the retailer already records, and rules on how price can act.
+The world model's lift is wrong for the reason any learner fails off its data: the merchants' history holds no
+discount deeper than 40\% and no lasting price move labelled as one, and where plans follow demand it teaches the
+wrong effect. More training on the same history did not supply what the history lacks. Prior knowledge did, and the
+same knowledge helped the simpler regression as much or more where its form fits.
 
-For anyone building a world model to answer ``what if'' questions, the results suggest four practices. Choose between
-versions on held-out actions with known answers, not on forecast accuracy. Give the model the information that
-separates a temporary action from a lasting one. Build known constraints on the action's effect into the model rather
-than hoping it learns them. Compare against a simple model given the same constraints: if it does as well, its
-curve already describes the response; the world model earns its place where the response has a shape nobody wrote
-down.
+For anyone using a model to choose between plans, the practical rule is to evaluate it on that choice. Score candidate
+versions on held-out actions with a known answer rather than on forecast accuracy; give the model the information
+that separates a temporary action from a lasting one; build known constraints on the action's effect into the model;
+and compare with a simple model given the same constraints before crediting the more flexible one.
 
 \section{Limitations}\label{sec:limits}
 
 The worlds are generated, with price responses of our choosing; a real response can differ from all three shapes, and
-real data have problems the worlds leave out, such as stock-outs and competitors. The real-data checks score sales
-that happened, not plans never run, and lasting regular-price moves are few in public data. The rules assume a deeper
-cut never lowers sales; shoppers who read a very deep cut as a sign of poor quality would break them. The kinked
-result holds within one design. The held-out plans move one lever at a time. In robotics or driving the test needs a
-simulator or logged interventions for the known answer; we have not run it there.
+real data have problems the worlds leave out, such as stock-outs and competitors. The kinked result holds within one
+design. The held-out plans move one lever at a time. The real-data checks score sales that happened, not lifts, and
+lasting regular-price moves are few in public data. The constraints assume a deeper cut never lowers sales, which
+shoppers who read a very deep cut as a sign of poor quality would break.
 
 \section{Conclusion}\label{sec:conclusion}
 
-Forecast accuracy tells us which kind of model predicts the effect of a new plan better, but not which version of a
-world model does. Holding plans out by design and scoring them against a known answer does. In that test, prior
-knowledge about price reduces the world model's lift error far more than the learning variants tested, and with that
-knowledge the world model beats simpler models given the same knowledge where the true curve is one the knowledge
-cannot represent, in one kinked design. Real data can confirm only part of this: on pure deep cuts the rules help the
-world model, though LightGBM stays more accurate.\ificwm{} Code and run
-records: commit \texttt{e8e021d} (Appendix~\ref{sec:repro}).\fi
+A model that forecasts the plans already run well can still predict the change in sales from a new plan badly, and
+forecast accuracy did not reveal which world model versions did so. Scoring held-out actions against a known answer
+did. In that test, constraints on how price can act fixed the predicted lift where the action-learning variants
+tested did not, and a flexible constrained model beat a constrained regression only where the regression's curve could
+not represent the response. On real deep discounts without display or circular support, LightGBM remained a more accurate sales forecaster than
+the constrained world model. Evaluate the
+model on the decision you will use it for.\ificwm{} Code and run records: commit \texttt{e8e021d}
+(Appendix~\ref{sec:repro}).\fi
 
 \ificwm
 
@@ -356,17 +329,17 @@ the measures and the test of \S\ref{sec:setup}. \emph{Amendment 1}, written afte
 runs, added the action-learning versions, the recorded regular price for every model and the flattening world (called the bent world in the plan).
 \emph{Amendment 2}, written before its runs, added the split model and test and learn; it was revised before any
 test-and-learn result was read, to keep test cuts inside the merchants' range and to add the world model with the
-price rules. \emph{Amendment 3}, written before its runs after a reviewer's challenge that the world model with the
-rules might win only because its rules match the worlds, added the same rules to the log-linear model and to
+price constraints. \emph{Amendment 3}, written before its runs after a reviewer's challenge that the world model with the
+constraints might win only because they match the worlds, added the same constraints to the log-linear model and to
 LightGBM and the kinked world, and corrected the description of Equation~\eqref{eq:shape}. \emph{Amendment 4}, written before its runs after
 the same reviewer noted that the controls used one version of each model and that versions are not independent
-replications, added equal tuning for the three models with the rules, 28 more kinked worlds for the head-to-head,
+replications, added equal tuning for the three models with the constraints, 28 more kinked worlds for the head-to-head,
 and the statistics with the world as the unit. \emph{Amendment 5}, written before its runs at the author's request
 for a real-data check, added the tests on Breakfast at the Frat and M5; \emph{amendment 6}, written after amendment 5's summary
 results and before its own runs, added pure price cuts, clean lasting moves, the 20\% threshold and more origins; \emph{amendment 7} added The
 Complete Journey; \emph{amendment 8}, at the author's request for a second domain, added the dosing world; \emph{amendment 9}
 the drug level built up from recent doses; and \emph{amendment 10} the world model without its recurrent cell.
-Each was written before the analyses it added, and every result is reported. The correlation within each kind of model and the cap on the error of new plans were added in the
+Each was written before the analyses it added, and every result is reported. Amendment 6 states eight origins at weeks 101 to 149; the runs used weeks 93 to 149, every 8 weeks, as the result files record. The correlation within each kind of model and the cap on the error of new plans were added in the
 analysis; the cap counts a wrong sign as a twentyfold miss so the measure does not move as versions are added.
 
 \section{What was tried and dropped}\label{sec:dropped}
@@ -376,7 +349,7 @@ held-out cuts inside the training range and tests memory, not transfer, so those
 result was read and the tests kept to the merchants' range (Appendix~\ref{app:plan}).
 
 \paragraph{The world model given the regular price alone, and training for actions} Each left the error on new plans
-no lower (\S\ref{sec:results}); both are worth revisiting with the price rules, or with histories that hold varied
+no lower (\S\ref{sec:results}); both are worth revisiting with the price constraints, or with histories that hold varied
 actions, such as many retailers' data pooled.
 
 
@@ -387,7 +360,7 @@ actions, such as many retailers' data pooled.
 $C_t = C_{t-1} e^{-\ln 2/3} + d_t$ (half-life 3 days) and multiplies it by $1 + C/(C + 0.5)$; counts are Poisson.
 Doctors give a dose with probability $\sigma(-1.4 + k s)$, sized 10\% to 40\% of the maximum and larger when severity
 is high, for dosing strength $k$. The dose reaches every model through the price columns (price $1 - 0.95d$, regular
-price 1), so the models and rules of the retail study apply unchanged. Fit on days 1 to 252, forecast days 253 to 260.
+price 1), so the models and constraints of the retail study apply unchanged. Fit on days 1 to 252, forecast days 253 to 260.
 
 The confounding mirrors the retail worlds. There, merchants plan cuts into weeks of high demand, so a model that
 reads sales against price sees the planning as well as the response. Here, doctors dose patients who are sicker, so
@@ -407,18 +380,18 @@ planning into demand. Higher doses than any given, a steady daily dose, doses on
 held out. The first finding repeats: across all versions, better forecasters simulate new doses better
 (\dsLinkLo{} to \dsLinkHi{}), and within the world model's versions the link reverses where doses follow severity
 (\dsWmLinkHigh{}, \dsWmLinkHighCi{}). The second finding does not: where doses follow severity every model without
-the rules gets the sign of a higher dose wrong (the world model predicts \dsWmRatio{} times the true change for a
-60\% dose, LightGBM \dsLgbRatio{}), and the rules fix the sign but not the size for the world model and the log-linear model (\dsShapeRatio{} and
-\dsLlShapeRatio{}), while LightGBM with the rules still gets the sign wrong (\dsLgbShapeRatio{}). The drug acts through the level built up over days, which the rules do not
+the constraints gets the sign of a higher dose wrong (the world model predicts \dsWmRatio{} times the true change for a
+60\% dose, LightGBM \dsLgbRatio{}), and the constraints fix the sign but not the size for the world model and the log-linear model (\dsShapeRatio{} and
+\dsLlShapeRatio{}), while LightGBM with the constraints still gets the sign wrong (\dsLgbShapeRatio{}). The drug acts through the level built up over days, which the constraints do not
 describe. Given that level in place of the day's dose (added), as the retail models were given the recorded regular
-price, the world model with the rules lowers its error from \dsShapeErr{} to \dsExpShapeErr{}, in all twelve worlds,
-and is ahead of the log-linear and LightGBM models with the rules in \dsExpVsLlWon{} and \dsExpVsLgbWon{} of twelve
+price, the world model with the constraints lowers its error from \dsShapeErr{} to \dsExpShapeErr{}, in all twelve worlds,
+and is ahead of the log-linear and LightGBM models with the constraints in \dsExpVsLlWon{} and \dsExpVsLgbWon{} of twelve
 ($p$ \dsExpVsLlP{}); where doses follow severity it still predicts only \dsExpRatioLo{} to \dsExpRatioHi{} of the
 true gain from a 60\% dose. With doses at random every model is close (\dsWmZero{} for the plain world model).
 
 \input{generated/tab_dosing}
 
-\section{The price rules and their constraints}\label{app:shape}
+\section{The price constraints and how they are imposed}\label{app:shape}
 
 In Equation~\eqref{eq:shape} the four parameters are a learned bias plus a linear map of the item and store
 embeddings, each passed through a softplus ($b$ adds 0.02), so each is positive. The cut is $1 - p/r$ for planned

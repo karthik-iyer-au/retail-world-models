@@ -17,9 +17,9 @@ WORDS = "none one two three four five six seven eight nine ten eleven twelve".sp
 # the models shown, in order, with one colour each (Okabe-Ito)
 M = {
     "wm_d32_s2000_h26": ("World model", "#0072B2", "o"),
-    "wm_shape": ("World model with price rules", "#CC79A7", "^"),
-    "loglinear_shape": ("Log-linear with price rules", "#009E73", "D"),
-    "lgb_shape": ("LightGBM with price rules", "#D55E00", "s"),
+    "wm_shape": ("World model with price constraints", "#CC79A7", "^"),
+    "loglinear_shape": ("Log-linear with price constraints", "#009E73", "D"),
+    "lgb_shape": ("LightGBM with price constraints", "#D55E00", "s"),
 }
 PLAN_LABEL = {"deeper_50": "Cut 50%", "deeper_60": "Cut 60%", "regular_-10": "Regular $-$10%",
               "regular_-5": "Regular $-$5%", "regular_+5": "Regular +5%", "regular_+10": "Regular +10%",
@@ -33,15 +33,15 @@ REMEDY = [  # (version, label, group)
     ("wm_overshoot", "+ latent check 7 ahead", "World model"),
     ("wm_adajepa", "+ adaptation at the plan date", "World model"),
     ("wm_rr", "+ recorded regular price", "World model"),
-    ("wm_shape", "+ price rules", "Shape"),
+    ("wm_shape", "+ price constraints", "Shape"),
     ("wm_ll", "Split: world model + log-linear", "Split"),
     ("lgb_l31_r500_m20", "LightGBM", "LightGBM"),
     ("lgb_rr", "+ recorded regular price", "LightGBM"),
-    ("lgb_shape", "+ price rules", "Shape"),
+    ("lgb_shape", "+ price constraints", "Shape"),
     ("lgb_ll", "Split: LightGBM + log-linear", "Split"),
     ("loglinear", "Log-linear", "Log-linear"),
     ("loglinear_rr", "+ recorded regular price", "Log-linear"),
-    ("loglinear_shape", "+ price rules", "Shape"),
+    ("loglinear_shape", "+ price constraints", "Shape"),
 ]
 
 
@@ -163,7 +163,7 @@ def tables(d, L):
         lines.append(lab.replace("+ ", "\\quad + ") + " & " + " & ".join(cells) + r" \\")
     tab = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{Every model and remedy in the three worlds.} Medians over the 12 worlds of each kind (four planning
+\caption{\textbf{Simulation: lift error, forecast error and decision losses for every model and remedy.} Medians over the 12 worlds of each kind (four planning
 strengths, three seeds). Forecast: item-by-store RMSSE on the merchants' own plan in the held-out weeks. Lift: lift error,
 mean over the eight held-out plans of $|\log(\text{predicted change}/\text{true change})|$. Price choice: revenue
 given up by the regular-price move the model picks, \% of the best. Stock: summed absolute error of ordering to the
@@ -244,7 +244,7 @@ def table_h2h():
             rows.append(f"{lab} & {name[a]} vs {name[b]} & " + " & ".join(cells) + r" \\")
     tab = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{The three models with the price rules, head to head, with the world as the unit} (added after the
+\caption{\textbf{Simulation: the three models with the price constraints, head to head on lift error, with the world as the unit} (added after the
 first results). Each cell: worlds in which the first model has the lower lift error on new plans, of all worlds (two-sided
 sign test), then the median paired difference in error (negative favours the first model) with a 95\% interval from
 a bootstrap over worlds. Base: one version of each model. Median and best: each model's median and best version on
@@ -279,10 +279,10 @@ World & Comparison & Base version & Median version & Best version \\
 
 
 REAL = [("wm_d32_s2000_h26", "World model"), ("wm_rr", "\\quad + recorded regular price"),
-        ("wm_shape", "\\quad + price rules"), ("lgb_l31_r500_m20", "LightGBM"),
-        ("lgb_rr", "\\quad + recorded regular price"), ("lgb_shape", "\\quad + price rules"),
+        ("wm_shape", "\\quad + price constraints"), ("lgb_l31_r500_m20", "LightGBM"),
+        ("lgb_rr", "\\quad + recorded regular price"), ("lgb_shape", "\\quad + price constraints"),
         ("loglinear", "Log-linear"), ("loglinear_rr", "\\quad + recorded regular price"),
-        ("loglinear_shape", "\\quad + price rules")]
+        ("loglinear_shape", "\\quad + price constraints")]
 
 
 def table_real():
@@ -299,7 +299,7 @@ def table_real():
     head = " & ".join(f"{n(data, g)} / {o(data, g)}" for data, g in cols)
     tab = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{Real data: error on the rarest plans that were actually run} (added after the first results;
+\caption{\textbf{Real data: sales error on the rarest plans that were actually run} (added after the first results;
 Appendix~\ref{app:plan}). Summed absolute error over summed sales, median over the forecast origins; lower is
 better. Deep cuts: every cut deeper than the threshold (30\% or 20\%) was removed from training and the held-out
 weeks with such a cut are scored; pure: no recorded display or circular support.
@@ -360,11 +360,11 @@ def pairs_dosing():
 def table_dosing():
     v = pd.read_csv(RES / "dosing_versions.csv")
     L = pd.read_csv(RES / "dosing_link.csv")
-    show = [("wm_d32_s2000_h26", "World model"), ("wm_shape", "\\quad + dose rules"), ("lgb_l31_r500_m20", "LightGBM"),
-            ("lgb_shape", "\\quad + dose rules"), ("loglinear", "Log-linear"), ("loglinear_shape", "\\quad + dose rules"),
-            ("wm_d32_s2000_h26_exp", "World model, drug level"), ("wm_shape_exp", "\\quad + dose rules"),
-            ("lgb_l31_r500_m20_exp", "LightGBM, drug level"), ("lgb_shape_exp", "\\quad + dose rules"),
-            ("loglinear_exp", "Log-linear, drug level"), ("loglinear_shape_exp", "\\quad + dose rules")]
+    show = [("wm_d32_s2000_h26", "World model"), ("wm_shape", "\\quad + dose constraints"), ("lgb_l31_r500_m20", "LightGBM"),
+            ("lgb_shape", "\\quad + dose constraints"), ("loglinear", "Log-linear"), ("loglinear_shape", "\\quad + dose constraints"),
+            ("wm_d32_s2000_h26_exp", "World model, drug level"), ("wm_shape_exp", "\\quad + dose constraints"),
+            ("lgb_l31_r500_m20_exp", "LightGBM, drug level"), ("lgb_shape_exp", "\\quad + dose constraints"),
+            ("loglinear_exp", "Log-linear, drug level"), ("loglinear_shape_exp", "\\quad + dose constraints")]
     lines = []
     for ver, lab in show:
         x = v[v.version == ver].groupby("strength")[["err_mean", "ratio_dose_60"]].median()
@@ -411,6 +411,20 @@ Strength & 0 & 0.5 & 1 & 1.5 & 0 & 0.5 & 1 & 1.5 \\
             "dsExpRatioLo": f"{conf[conf.version == 'wm_shape_exp'].groupby('strength').ratio_dose_60.median().min():.2f}",
             "dsExpRatioHi": f"{conf[conf.version == 'wm_shape_exp'].groupby('strength').ratio_dose_60.median().max():.2f}",
             **pairs_dosing()}
+
+
+def pct_macros():
+    """Median sales error over forecast origins on the Frat (30% threshold), as a percentage to one decimal, for the
+    sentences that quote the real-data result (from real_groups.csv)."""
+    g = pd.read_csv(RES / "real_groups.csv")
+    g = g[g.data == "frat"].set_index(["group", "version"])["abs_error"]
+    names = {"wm_d32_s2000_h26": "Wm", "wm_rr": "WmRr", "wm_shape": "WmShape", "lgb_l31_r500_m20": "Lgb",
+             "lgb_rr": "LgbRr", "lgb_shape": "LgbShape", "loglinear": "Ll", "loglinear_shape": "LlShape"}
+    X = {}
+    for grp, tag in (("deep_pure", "Pure"), ("deep", "Deep")):
+        for v, n in names.items():
+            X[f"pcF{tag}{n}"] = f"{100 * g[(grp, v)]:.1f}\\%"
+    return X
 
 
 def nostate_macros():
@@ -484,6 +498,7 @@ def macros(d, L):
     X.update(table_real())
     X.update(table_dosing())
     X.update(nostate_macros())
+    X.update(pct_macros())
     import re
     num = re.compile(r"-(?=\d)")  # a typeset minus sign in every number
     (GEN / "p3_macros.tex").write_text("".join(

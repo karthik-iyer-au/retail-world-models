@@ -1,19 +1,15 @@
 {\small
-\textbf{Abstract.} A world model is useful when it can predict what an action will do before the action is taken. In
-retail the action is a price and promotion plan, and a buyer's typical question is what a deeper discount than any run
-before would sell. Models learn from the plans merchants actually ran, and merchants run promotions in weeks they
-already expect to be busy. A model can therefore forecast those weeks well while mistaking the busy weeks for the
-effect of the promotion. We ask whether forecast accuracy, the usual way to choose a model, picks the model that
-predicts the effect of a new plan correctly. We answer it in generated stores, where the true effect of every plan is
-known. It does not: among versions of the same world model, the most accurate forecaster can be the worst at
-predicting the effect of a new plan (rank correlation down to \linkBWmOne{}). Four learning-based remedies, among them JEPA
-pretraining and adaptation at the plan date, leave this error unchanged. Two pieces of prior
-knowledge reduce it: the regular price, which retailers already record, and three rules on how price can act. Together
-they cut the world model's error from \errBWm{} to \errBShape{} in a world where the gain from deeper cuts
-flattens. Given the same knowledge, a simple log-linear model is
-better when its fixed curve matches the true response, and the world model is better when the true curve is one the rules
-cannot represent (\hhBaseKWmLlWon{} of \hhBaseKWmLlN{} worlds, in one kinked design). Real data cannot score untried
-plans, so we score forecasts on rare offers that did run: on deep cuts without display or circular support the rules
-improve the world model, though LightGBM stays more accurate. The test, holding actions out by design and scoring them
-against a known answer, applies to any world model asked about actions outside its history.
+\textbf{Abstract.} A buyer who has run discounts of up to 40\% and is considering 50\% needs to know how much sales
+would change under the new offer, not only how well a model forecasts the plans already run. The two can diverge:
+merchants promote in weeks they already expect to be busy, so a model can forecast those weeks well while giving the
+discount credit for the busy week. We test whether forecast accuracy picks the model that predicts the change in sales
+correctly. In generated stores, where the expected sales under any plan are known, we train a world model, LightGBM and
+a log-linear regression on the merchants' plans and score the change each predicts for plans held out of training.
+Forecast accuracy chose the right kind of model but not the right version of the world model: when plans followed
+demand, the versions that forecast best predicted the change worst. The action-learning variants we tested did not
+fix this; the recorded regular price together with constraints on how price can act did. With the same constraints,
+the regression was better where its curve could represent the true response, and the constrained world model was
+better in one design where it could not. Public data cannot show the change in sales for one store-week under two
+plans; on rare deep discounts without display or circular support that did run, the constraints improved the world model's
+sales forecasts, but LightGBM remained more accurate. A model should be evaluated on the decision it will be used for.
 \par}
