@@ -367,3 +367,11 @@ the world model's versions where pushes follow the wind; JEPA and latent checks 
 was; the state alone does not fix it and the state with rules does; the regression wins on the linear shape and the
 world model on stiction), the paper reports the finding in three settings. Any part that does not repeat is reported
 as it is. Compute: CPU in the working session, about 600 fits; no company data.
+
+**Amendment 11, clarification, 20 December 2026, 16:55, before any of its runs.** A check of the generated world
+(no model fitted) showed that moving the pushes to the calmest steps within an eight-step window changes the true
+displacement by almost nothing (the wind barely moves in eight steps, and in the linear shape the effect of a push
+does not depend on the wind), so its error would be noise. That plan is replaced by every planned push set to 0.15,
+lighter than most given, which in the stiction shape sits just above the point where pushes start to act. Also added
+before any run, to match the retail rows: LightGBM and the regression with the velocity alone (`lgb_state`,
+`linear_state`).
