@@ -319,3 +319,51 @@ Added, labelled in the paper as added:
 
 Compute: 132 world model fits on Modal, about US$18.
 
+
+**Amendment 11, 20 December 2026, 16:30, before any of these runs.** Karthik, 16:13: "B it is", choosing a third
+setting from control so the paper is not read as retail-only by a world-model audience, over keeping the current runs
+and reframing alone. Added, labelled in the paper as added:
+
+1. A control world, generated (`scripts/paper3_control.py`). 240 carts on a track, 300 steps each, step 0.1 s. Each
+   cart has a hidden wind w (AR(1), persistence 0.95) that the models never see. An operator pushes with force a in
+   [0, 1]: a push is given with probability sigmoid(-1 + strength x headwind) and sized 0.1 to 0.6, larger into a
+   stronger headwind, where headwind = -w. Strengths 0, 0.5, 1, 1.5. Velocity follows
+   v' = v + 0.1 (g(a) - 0.3 v|v| + 0.5 w), position x' = x + 0.1 v'. Two actuator shapes: *linear*, g(a) = 2a with
+   linear drag 0.6 v in place of the quadratic drag (the form the regression assumes); *stiction*, g(a) = 0 below
+   a = 0.1, rising in a straight line to 1.2 at a = 0.6 and flat above, with the quadratic drag. The models see
+   position and force each step; the measured velocity is a recorded column that only some versions receive (the
+   state). This mirrors the retail design: confounded actions (pushing into the wind as merchants promote into busy
+   weeks), a recorded state the effect depends on (velocity, as the regular price), and a shape the regression can or
+   cannot represent (linear and stiction, as log-linear and kinked).
+2. Fit on steps 1 to 280, forecast steps 281 to 288 from each cart's state at step 280, under the operator's own
+   forces and five held-out force plans: every planned push raised to 0.8 and to 1.0 (stronger than any given); a
+   steady 0.3 every step; the same pushes moved to the cart's calmest-wind steps; no push. The truth is the expected
+   displacement over the eight steps under each plan with the same wind.
+3. Measures, as in retail: forecast accuracy (root mean squared error of displacement under the operator's forces,
+   scaled by the naive one-step error); error on new plans, |log(predicted change / true change)| in displacement
+   against the operator's plan, a wrong sign or a miss beyond twentyfold counted as twentyfold, averaged over the five
+   plans.
+4. Models, written for this setting in PyTorch and LightGBM (the retail code reads sales, not trajectories):
+   (a) a recurrent world model: an encoder reads the last h steps of position change and force, a GRU cell rolls the
+   state forward under the planned forces, and a readout gives each step's displacement; twelve versions, width 16,
+   32, 64 x training steps 500, 2000 x history 13, 26. (b) LightGBM one-step model rolled forward, twelve versions,
+   leaves 7, 31, 127 x rounds 100, 500 x minimum leaf 20, 100. (c) A linear regression one-step model rolled
+   forward. Together 25 versions for the link test.
+   Variants of the base world model (width 32, 2000 steps, history 26): JEPA pretraining (500 steps predicting the
+   next latent with a target encoder before the main fit); latent check one step ahead and seven steps ahead (latent
+   weight 0.1); the measured velocity alone; the measured velocity with rules. The rules: the push enters the change
+   in velocity only through a term that cannot fall as the push rises (a monotone network of push and velocity with
+   non-negative weights on push), and drag can only oppose motion. LightGBM gets the velocity with a monotone
+   constraint on push; the regression gets the velocity with a non-negative push coefficient.
+5. Worlds: both shapes at four strengths, seeds 101 to 103 (24 worlds) for the link test and variants; the stiction
+   shape also seeds 104 to 110 at all strengths (40 stiction worlds) for the head-to-head of the three models with
+   velocity and rules, as amendment 4 did for the kinked world.
+6. Statistics as in the main study: rank correlation over the 25 versions within each world, averaged over seeds,
+   with a 95% bootstrap interval over versions, overall and within the world model's twelve; head-to-head with the
+   world as the unit, two-sided sign test.
+
+Reading fixed now: if the control world repeats the retail pattern (forecast accuracy guides kinds of model but not
+the world model's versions where pushes follow the wind; JEPA and latent checks leave the error on new plans where it
+was; the state alone does not fix it and the state with rules does; the regression wins on the linear shape and the
+world model on stiction), the paper reports the finding in three settings. Any part that does not repeat is reported
+as it is. Compute: CPU in the working session, about 600 fits; no company data.
