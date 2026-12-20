@@ -23,18 +23,13 @@ the history and are then asked about actions that were never taken: deeper disco
 any given, stronger pushes than any made. We compare a world model with LightGBM and a regression, and we ask three
 questions.
 
-\paragraph{1. Does forecasting the past well pick the model that gets new actions right?} When past actions were
-chosen at random, yes. Once they followed the hidden information, the link weakened, and among versions of the same
-world model it sometimes reversed: the versions that forecast best gave the worst answers about new actions. The
-world model for the carts predicted that a full push would move the cart less far than a light one.
+\paragraph{1. Does forecasting the past well pick the model that gets new actions right?} Not reliably. Across kinds of model, better forecasters usually gave better answers when past actions were chosen at random. Among versions of the same world model, forecast accuracy sometimes failed to identify the version that gave the best answers about new actions, and in some settings the versions that forecast best gave the worst answers. The world model for the carts predicted that a full push would move the cart less far than the operator's own pushes.
 
 \paragraph{2. Do the usual ways of improving a world model fix those wrong answers?} No. JEPA pretraining and latent consistency checks improve how a world model learns its internal picture of the world; the versions we tested did not materially reduce the errors on new actions. The history itself is misleading, and learning more from it does not show what the
 hidden information was doing.
 
 \paragraph{3. What does fix them, and does the world model deserve the credit?} Two changes together fixed most of
-the error: giving the model the missing part of the state that the action acts through (the regular price, the drug level, the cart's velocity), and a rule that the action can only move the outcome one way, which we call the one-way rule. Either alone was not enough. To see whether
-the world model or the added information deserved the credit, we gave the same information and rule to the
-regression and LightGBM. The regression won in retail stores whose response matched its equation. The world model
+the error: giving the model the missing part of the state that the action acts through (the regular price, the drug level, the cart's velocity), and a rule that the action can only move the outcome one way, which we call the one-way rule. The missing state alone was not enough. To see whether the world model or the added information deserved the credit, we gave the regression and LightGBM the missing state and as much of the rule as each can take. The regression won in retail stores whose response matched its equation. The world model
 won where the response had a shape the regression could not follow: stores where small discounts did nothing, and
 carts held by static friction.
 
@@ -65,9 +60,7 @@ right about actions outside its history when the history is shaped by hidden inf
 models~\cite{karniadakis2021} build known structure into a learned model so that it extrapolates sensibly. In retail,
 log-linear models of sales on price, promotion and display have long been used to plan
 promotions~\cite{promocast,vanheerde2000,vanheerde2003}, with well-studied elasticities~\cite{hoch1995,bijmolt2005},
-while machine-learning forecasters lead on accuracy~\cite{m5accuracy,fildes2022,ma2016}. We give the same structure
-to a world model, LightGBM and a regression, so that the world model is credited only where it beats the simpler
-models given the same help.
+while machine-learning forecasters lead on accuracy~\cite{m5accuracy,fildes2022,ma2016}. We give the missing state and as much of the same structure as each model can take to a world model, LightGBM and a regression, so that the world model is credited only where it beats the simpler models given comparable help.
 
 \paragraph{Our own studies} Our forecasting study~\cite{rwm} measures accuracy on observed plans; our explanation
 audit~\cite{paper2} tests whether a model's stated lift is right. This paper reuses no result of either.
@@ -172,7 +165,8 @@ b, \gamma > 0$ are learned per item and store, so a deeper cut can never lower s
 the second keeps growing, and the data decide how much of each. The clinic uses the same rule through the price
 columns, so a larger dose can never lower the response. In the world model for the carts the push enters the change in
 velocity only through a term that cannot fall as the push rises, and drag can only oppose motion; the rest of the
-network does not see the push. The regression gets the same terms with the same signs. LightGBM cannot take these
+network does not see the push. In retail and the clinic the regression gets the same terms with the same signs;
+for the carts it gets a non-negative coefficient on the push. LightGBM cannot take these
 forms; it gets monotone constraints on the action. Appendix~\ref{app:shape} gives the details.
 
 \paragraph{Why forecast accuracy can mislead} Write $s$ for what the model sees, $a$ for the action and $u$ for the
@@ -223,7 +217,7 @@ Regression & \errBLl{} & \errKLl{} & \ctLinLl{} & \ctStiLl{} \\
 
 \section{Does forecasting the past well pick the model that gets new actions right?}\label{sec:results}
 
-Only when the actions were chosen at random. Across all 25 versions in a retail world, models that forecast better
+Not reliably. Across all 25 versions in a retail world, models that forecast better
 also predicted the lift better, with rank correlations of \linkLAllLo{} to \linkLAllHi{} in the log-linear world and
 \linkBAllLo{} to \linkBAllHi{} in the flattening world (Table~\ref{tab:link}, Figure~\ref{fig:link}). Most of that
 comes from the gap between kinds of model: LightGBM both forecasts and predicts the lift better than the world model.
@@ -232,16 +226,12 @@ forecasters predicted the lift better (\linkLWmZero{} and \linkBWmZero{}). With 
 in the flattening world the relation reversed, \linkBWmOne{} (\linkBWmOneCi{}): choosing a version by forecast
 accuracy would choose one of the worst at predicting the lift.
 
-The clinic repeats this. Across all versions better forecasters predicted the effect of new doses better
-(\dsLinkLo{} to \dsLinkHi{}), and within the world model's versions the relation reversed where doses followed
-severity, \dsWmLinkHigh{} (\dsWmLinkHighCi{}).
+In the clinic, across all versions better forecasters predicted the effect of new doses better (\dsLinkLo{} to \dsLinkHi{}). Within the world model's versions the relation was negative both with doses given at random, \dsWmLinkZero{} (\dsWmLinkZeroCi{}), and with doses following severity most closely, \dsWmLinkHigh{} (\dsWmLinkHighCi{}); there forecast accuracy pointed the wrong way whether or not the doctors' choices were confounded.
 
-For the carts the link held only when the operator ignored the wind: across all 25 versions the correlation was
+For the carts the link was clearly positive only when the operator ignored the wind: across all 25 versions the correlation was
 \ctLinkZeroLo{} to \ctLinkZeroHi{} at operator strength 0 and between \ctLinkConfLo{} and \ctLinkConfHi{} once the
-pushes followed the headwind (Table~\ref{tab:control_link}). Within the world model's twelve versions it reversed at
-strength \ctWmLinkRevStrength{} with the \ctWmLinkRevShape{}, \ctWmLinkRev{} (\ctWmLinkRevCi{}), and pointed the
-right way at strength 1 (\ctWmLinkPosLo{} to \ctWmLinkPosHi{}). So forecast accuracy is not a dependable guide: it can
-point either way, and nothing in the forecasts says which.
+pushes followed the headwind (Table~\ref{tab:control_link}). Within the world model's twelve versions it was negative at strength \ctWmLinkRevStrength{} with the \ctWmLinkRevShape{}, \ctWmLinkRev{} (\ctWmLinkRevCi{}), and pointed the
+right way at strength 1 (\ctWmLinkPosLo{} to \ctWmLinkPosHi{}). So forecast accuracy sometimes failed to identify the best model for an action it had not seen: it can point either way, and nothing in the forecasts says which.
 
 The wrong answers can be large. Asked what a full push of 1.0 would do, the world model for the carts predicted
 \ctPushLinWm{} times the true change with a linear push and \ctPushStiWm{} times with static friction: it expected a full push to move the cart less far than the operator's own pushes, because in its history the big pushes came when the cart barely moved. In the clinic every model
@@ -289,8 +279,7 @@ higher dose's effect but not its size (\dsShapeRatio{} of the true change for a 
 through the level built up over days; given that level as well, the world model's error fell from \dsShapeErr{} to
 \dsExpShapeErr{}, still predicting only \dsExpRatioLo{} to \dsExpRatioHi{} of the true change. The clinic is the case the reasoning of Section~\ref{sec:method} predicts: the rule describes the day's dose, but the response depends on a state built up from many days of doses, so a rule on the action cannot stand in for a missing state. The rule fixes direction; only the right state can fix size.
 
-\paragraph{Does the world model deserve the credit?} The world model might do well only because the rule matches the
-setting, so the regression and LightGBM were given the same missing state and rule. Where the regression's equation can
+\paragraph{Does the world model deserve the credit?} The world model might do well only because the rule matches the setting, so the regression and LightGBM were given the missing state and as much of the rule as each can take. In retail the regression gets exactly the same terms as the world model. For the carts the regression and LightGBM get the measured velocity and a constraint on the direction of the push's effect, while only the world model gets the drag and motion equations, so the cart comparison credits the world model together with that extra structure. Where the regression's equation can
 represent the truth, it was best in retail: \errLLlShape{} in the log-linear world and \errBLlShape{} in the flattening
 world, against \errLShape{} and \errBShape{} for the world model. Where it cannot, the world model won: it had the
 lower lift error in \hhBaseKWmLlWon{} of \hhBaseKWmLlN{} kinked retail worlds (sign test $p$ \hhBaseKWmLlP{}), and in
@@ -323,7 +312,7 @@ model's error fell from \pcFPureWm{} to \pcFPureWmShape{} with the regular price
 price reached \pcFPureLgbRr{}. Across all discounts deeper than 30\% (\rnFDeep{} item-weeks) the world model's error
 was \pcFDeepWm{} without those additions and \pcFDeepWmShape{} with both, against \pcFDeepLgb{} for plain LightGBM. On
 The Complete Journey the change on deep cuts without support (\reCPureWm{} to \reCPureWmShape{}) is within chance, and
-on lasting regular-price moves no model gains (Table~\ref{tab:real}). The real data agree with the simulation in
+gains on lasting regular-price moves were not consistent across data sets (Table~\ref{tab:real}). The real data agree with the simulation in
 direction, but they do not show the world model with the rule to be the best sales forecaster there.
 
 \input{generated/tab_real}
@@ -443,9 +432,8 @@ second domain, not a model of any drug or disease.
 reusing the retail models with the dose in the price columns (\dsFits{} fits): patients whose severity lowers a daily response, a drug that accumulates and
 raises it along a saturating curve, and doctors who dose more when a patient is sicker, the clinical form of
 planning into demand. Higher doses than any given, a steady daily dose, doses on the mildest days and no dose are
-held out. The first finding repeats: across all versions, better forecasters simulate new doses better
-(\dsLinkLo{} to \dsLinkHi{}), and within the world model's versions the link reverses where doses follow severity
-(\dsWmLinkHigh{}, \dsWmLinkHighCi{}). The second finding does not: where doses follow severity every model without
+held out. The first finding partly repeats: across all versions, better forecasters simulate new doses better
+(\dsLinkLo{} to \dsLinkHi{}), and within the world model's versions the link was negative with doses at random (\dsWmLinkZero{}) and where doses follow severity most closely (\dsWmLinkHigh{}, \dsWmLinkHighCi{}). The second finding does not: where doses follow severity every model without
 the rule gets the sign of a higher dose wrong (the world model predicts \dsWmRatio{} times the true change for a
 60\% dose, LightGBM \dsLgbRatio{}), and the rule fixes the sign but not the size for the world model and the log-linear model (\dsShapeRatio{} and
 \dsLlShapeRatio{}), while LightGBM with the rule still gets the sign wrong (\dsLgbShapeRatio{}). The drug acts through the level built up over days, which the rule does not

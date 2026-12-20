@@ -9,7 +9,7 @@ track that an operator pushes harder into a headwind the model cannot see. Each 
 then asked about actions that were never taken, such as deeper discounts, higher doses and stronger pushes.\par\smallskip
 Forecast accuracy was a poor guide. In some settings the world model versions that forecast the past best gave the
 worst answers about new actions (rank correlation \linkBWmOne{} in retail, \dsWmLinkHigh{} in the clinic and
-\ctWmLinkRev{} for the carts). The world model for the carts predicted that a full push would move the cart less far than a light one, because in its history the big pushes came when the cart barely moved. JEPA pretraining and latent consistency checks did not reduce
+\ctWmLinkRev{} for the carts). The world model for the carts predicted that a full push would move the cart less far than the operator's own pushes, because in its history the big pushes came when the cart barely moved. JEPA pretraining and latent consistency checks did not reduce
 these errors. What did reduce them was giving the model the missing part of the state that the action acts through, the regular price in retail and the cart's velocity, together with a rule that the action can only move the outcome one way. The added state on its own did not help. With both, the world model's error fell from \errBWm{} to \errBShape{} in retail and
 from \ctStiWm{} to \ctStiRule{} for carts with static friction. In the clinic the rule fixed the direction of a dose's effect but not its size, because the drug builds up over days and the models were not told how much had built up.\par\smallskip
 The same risk applies to any world model trained on actions that people or earlier systems chose, such as driving

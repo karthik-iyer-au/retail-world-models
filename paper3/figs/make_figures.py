@@ -456,7 +456,7 @@ Strength & 0 & 0.5 & 1 & 1.5 & 0 & 0.5 & 1 & 1.5 \\
     med = lambda ver, col: conf[conf.version == ver][col].median()
     zero = v[v.strength == 0].groupby("version")["err_mean"].median()
     return {"dsLinkLo": f"{a.spearman.min():.2f}", "dsLinkHi": f"{a.spearman.max():.2f}",
-            "dsWmLinkHigh": f"{w.loc[1.5, 'spearman']:.2f}", "dsWmLinkHighCi": f"{w.loc[1.5, 'lo']:.2f} to {w.loc[1.5, 'hi']:.2f}",
+            "dsWmLinkHigh": f"{w.loc[1.5, 'spearman']:.2f}", "dsWmLinkZero": f"{w.loc[0.0, 'spearman']:.2f}", "dsWmLinkZeroCi": f"{w.loc[0.0, 'lo']:.2f} to {w.loc[0.0, 'hi']:.2f}", "dsWmLinkHighCi": f"{w.loc[1.5, 'lo']:.2f} to {w.loc[1.5, 'hi']:.2f}",
             "dsWmZero": f"{zero['wm_d32_s2000_h26']:.2f}", "dsLgbZero": f"{zero['lgb_l31_r500_m20']:.2f}",
             "dsLlZero": f"{zero['loglinear']:.2f}",
             "dsWmRatio": f"{med('wm_d32_s2000_h26', 'ratio_dose_60'):.2f}",
