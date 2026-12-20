@@ -165,8 +165,8 @@ Log-linear regression & \errBLl{} & \errKLl{} & \pcFPureLl{} & \pcFDeepLl{} \\
 
 Table~\ref{tab:key} gathers the main comparison. In the flattening world the constrained regression has the lowest
 lift error and the constrained world model is close behind; in the kinked world the constrained world model is lowest.
-On the Frat's pure deep cuts LightGBM with the recorded regular price is the most accurate sales forecaster; on all
-deep cuts the unconstrained world model is. The rest of this section explains each step.
+On the Frat's deep cuts without display or circular support, LightGBM with the recorded regular price is the most
+accurate sales forecaster; on all deep cuts the unconstrained world model is. The rest of this section explains each step.
 
 \paragraph{Forecast accuracy and lift error} Across all 25 versions in a world, the models that forecast better also
 predict the lift better (Table~\ref{tab:link}, Figure~\ref{fig:link}): rank correlations of \linkLAllLo{} to
@@ -270,8 +270,8 @@ knowable at the forecast date.
 On the Frat's deep cuts with no recorded display or circular support, the constraints lower the world model's sales
 error from \pcFPureWm{} to \pcFPureWmShape{}, but LightGBM is more accurate at \pcFPureLgb{}, and \pcFPureLgbRr{} with
 the recorded regular price. Across all deep Frat cuts, most of which carry a display or circular, the constraints raise
-the world model's sales error from \pcFDeepWm{} to \pcFDeepWmShape{}. On The Complete Journey the change on pure deep
-cuts (\reCPureWm{} to \reCPureWmShape{}) is within chance, and on lasting regular-price moves no model gains from the
+the world model's sales error from \pcFDeepWm{} to \pcFDeepWmShape{}. On The Complete Journey the change on deep cuts without such support
+ (\reCPureWm{} to \reCPureWmShape{}) is within chance, and on lasting regular-price moves no model gains from the
 constraints or the recorded regular price (Table~\ref{tab:real}). The real data support the simulation only on the
 narrowest subset and do not show the constrained world model to be the best sales forecaster there.
 
