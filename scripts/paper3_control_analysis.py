@@ -29,8 +29,8 @@ def link(v, names, rng, draws=2000):
         if len(piv_f) < len(names):
             continue
 
-        def stat(idx):
-            return float(np.mean([spearmanr(piv_f.iloc[idx][s], piv_e.iloc[idx][s])[0] for s in piv_f.columns]))
+        def stat(idx, f=piv_f, e=piv_e):
+            return float(np.mean([spearmanr(f.iloc[idx][s], e.iloc[idx][s])[0] for s in f.columns]))
         n = len(piv_f)
         boots = [stat(rng.integers(0, n, n)) for _ in range(draws)]
         rows.append({"shape": shape, "strength": k, "versions": n, "seeds": piv_f.shape[1], "rho": stat(np.arange(n)),
@@ -43,7 +43,7 @@ def main(argv=None):
     p.add_argument("--runs", required=True)
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
-    v = pd.DataFrame([json.load(open(f)) for f in glob.glob(f"{a.runs}/ctrl_*.json")])
+    v = pd.DataFrame([json.loads(Path(f).read_text()) for f in glob.glob(f"{a.runs}/ctrl_*.json")])
     out = Path(a.out)
     v.to_csv(out / "control_versions.csv", index=False)
     rng = np.random.default_rng(0)

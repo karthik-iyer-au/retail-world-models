@@ -17,9 +17,9 @@ WORDS = "none one two three four five six seven eight nine ten eleven twelve".sp
 # the models shown, in order, with one colour each (Okabe-Ito)
 M = {
     "wm_d32_s2000_h26": ("World model", "#0072B2", "o"),
-    "wm_shape": ("World model with price constraints", "#CC79A7", "^"),
-    "loglinear_shape": ("Log-linear with price constraints", "#009E73", "D"),
-    "lgb_shape": ("LightGBM with price constraints", "#D55E00", "s"),
+    "wm_shape": ("World model with the one-way rule", "#CC79A7", "^"),
+    "loglinear_shape": ("Log-linear with the one-way rule", "#009E73", "D"),
+    "lgb_shape": ("LightGBM with the one-way rule", "#D55E00", "s"),
 }
 PLAN_LABEL = {"deeper_50": "Cut 50%", "deeper_60": "Cut 60%", "regular_-10": "Regular $-$10%",
               "regular_-5": "Regular $-$5%", "regular_+5": "Regular +5%", "regular_+10": "Regular +10%",
@@ -33,15 +33,15 @@ REMEDY = [  # (version, label, group)
     ("wm_overshoot", "+ latent check 7 ahead", "World model"),
     ("wm_adajepa", "+ adaptation at the plan date", "World model"),
     ("wm_rr", "+ recorded regular price", "World model"),
-    ("wm_shape", "+ price constraints", "Shape"),
+    ("wm_shape", "+ one-way rule", "Shape"),
     ("wm_ll", "Split: world model + log-linear", "Split"),
     ("lgb_l31_r500_m20", "LightGBM", "LightGBM"),
     ("lgb_rr", "+ recorded regular price", "LightGBM"),
-    ("lgb_shape", "+ price constraints", "Shape"),
+    ("lgb_shape", "+ one-way rule", "Shape"),
     ("lgb_ll", "Split: LightGBM + log-linear", "Split"),
     ("loglinear", "Log-linear", "Log-linear"),
     ("loglinear_rr", "+ recorded regular price", "Log-linear"),
-    ("loglinear_shape", "+ price constraints", "Shape"),
+    ("loglinear_shape", "+ one-way rule", "Shape"),
 ]
 
 
@@ -244,7 +244,7 @@ def table_h2h():
             rows.append(f"{lab} & {name[a]} vs {name[b]} & " + " & ".join(cells) + r" \\")
     tab = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{Simulation: the three models with the price constraints, head to head on lift error, with the world as the unit} (added after the
+\caption{\textbf{Simulation: the three models with the one-way rule, head to head on lift error, with the world as the unit} (added after the
 first results). Each cell: worlds in which the first model has the lower lift error on new plans, of all worlds (two-sided
 sign test), then the median paired difference in error (negative favours the first model) with a 95\% interval from
 a bootstrap over worlds. Base: one version of each model. Median and best: each model's median and best version on
@@ -279,10 +279,10 @@ World & Comparison & Base version & Median version & Best version \\
 
 
 REAL = [("wm_d32_s2000_h26", "World model"), ("wm_rr", "\\quad + recorded regular price"),
-        ("wm_shape", "\\quad + price constraints"), ("lgb_l31_r500_m20", "LightGBM"),
-        ("lgb_rr", "\\quad + recorded regular price"), ("lgb_shape", "\\quad + price constraints"),
+        ("wm_shape", "\\quad + one-way rule"), ("lgb_l31_r500_m20", "LightGBM"),
+        ("lgb_rr", "\\quad + recorded regular price"), ("lgb_shape", "\\quad + one-way rule"),
         ("loglinear", "Log-linear"), ("loglinear_rr", "\\quad + recorded regular price"),
-        ("loglinear_shape", "\\quad + price constraints")]
+        ("loglinear_shape", "\\quad + one-way rule")]
 
 
 def all_deep(s):
@@ -369,11 +369,11 @@ def pairs_dosing():
 def table_dosing():
     v = pd.read_csv(RES / "dosing_versions.csv")
     L = pd.read_csv(RES / "dosing_link.csv")
-    show = [("wm_d32_s2000_h26", "World model"), ("wm_shape", "\\quad + dose constraints"), ("lgb_l31_r500_m20", "LightGBM"),
-            ("lgb_shape", "\\quad + dose constraints"), ("loglinear", "Log-linear"), ("loglinear_shape", "\\quad + dose constraints"),
-            ("wm_d32_s2000_h26_exp", "World model, drug level"), ("wm_shape_exp", "\\quad + dose constraints"),
-            ("lgb_l31_r500_m20_exp", "LightGBM, drug level"), ("lgb_shape_exp", "\\quad + dose constraints"),
-            ("loglinear_exp", "Log-linear, drug level"), ("loglinear_shape_exp", "\\quad + dose constraints")]
+    show = [("wm_d32_s2000_h26", "World model"), ("wm_shape", "\\quad + one-way rule"), ("lgb_l31_r500_m20", "LightGBM"),
+            ("lgb_shape", "\\quad + one-way rule"), ("loglinear", "Log-linear"), ("loglinear_shape", "\\quad + one-way rule"),
+            ("wm_d32_s2000_h26_exp", "World model, drug level"), ("wm_shape_exp", "\\quad + one-way rule"),
+            ("lgb_l31_r500_m20_exp", "LightGBM, drug level"), ("lgb_shape_exp", "\\quad + one-way rule"),
+            ("loglinear_exp", "Log-linear, drug level"), ("loglinear_shape_exp", "\\quad + one-way rule")]
     lines = []
     for ver, lab in show:
         x = v[v.version == ver].groupby("strength")[["err_mean", "ratio_dose_60"]].median()
@@ -420,6 +420,67 @@ Strength & 0 & 0.5 & 1 & 1.5 & 0 & 0.5 & 1 & 1.5 \\
             "dsExpRatioLo": f"{conf[conf.version == 'wm_shape_exp'].groupby('strength').ratio_dose_60.median().min():.2f}",
             "dsExpRatioHi": f"{conf[conf.version == 'wm_shape_exp'].groupby('strength').ratio_dose_60.median().max():.2f}",
             **pairs_dosing()}
+
+
+def control():
+    """Amendment 11: the cart world (scripts/paper3_control.py, summarised by scripts/paper3_control_analysis.py)."""
+    v = pd.read_csv(RES / "control_versions.csv")
+    L = pd.read_csv(RES / "control_link.csv")
+    P = pd.read_csv(RES / "control_pairs.csv").set_index(["shape", "against"])
+    first = v[v.seed <= 103]
+    err = first.groupby(["shape", "version"]).err_mean.median()
+    names = {"wm_d32_s2000_h26": "Wm", "wm_jepa": "Jepa", "wm_latent": "Latent", "wm_latent7": "LatentSeven",
+             "wm_state": "State", "wm_rule": "Rule", "lgb_l31_r500_m20": "Lgb", "lgb_state": "LgbState",
+             "lgb_rule": "LgbRule", "linear": "Ll", "linear_state": "LlState", "linear_rule": "LlRule"}
+    X = {}
+    for shape, tag in (("linear", "Lin"), ("stiction", "Sti")):
+        for ver, n in names.items():
+            X[f"ct{tag}{n}"] = f"{err[(shape, ver)]:.2f}"
+        r = first[first["shape"] == shape].groupby("version").ratio_push_100.median()
+        X[f"ctPush{tag}Wm"], X[f"ctPush{tag}Rule"] = f"{r['wm_d32_s2000_h26']:.2f}", f"{r['wm_rule']:.2f}"
+        X[f"ctPush{tag}LgbRule"] = f"{r['lgb_rule']:.2f}"
+        for other, o in (("linear_rule", "Ll"), ("lgb_rule", "Lgb")):
+            q = P.loc[(shape, other)]
+            word = lambda k: WORDS[k] if k < len(WORDS) else str(k)
+            X[f"ct{tag}{o}Won"], X[f"ct{tag}{o}N"] = word(int(q.won)), word(int(q.worlds))
+            X[f"ct{tag}{o}P"] = "below 0.001" if q.p < 0.001 else f"{q.p:.2f}"
+    a = L[L.within == "all"]
+    w = L[L.within == "world model"]
+    X["ctLinkZeroLo"], X["ctLinkZeroHi"] = f"{a[a.strength == 0].rho.min():.2f}", f"{a[a.strength == 0].rho.max():.2f}"
+    c = a[a.strength > 0]
+    X["ctLinkConfLo"], X["ctLinkConfHi"] = f"{c.rho.min():.2f}", f"{c.rho.max():.2f}"
+    wc = w[w.strength > 0]
+    lo = wc.loc[wc.rho.idxmin()]
+    X["ctWmLinkRev"], X["ctWmLinkRevCi"] = f"{lo.rho:.2f}", f"{lo.lo:.2f} to {lo.hi:.2f}"
+    X["ctWmLinkRevStrength"] = f"{lo.strength:g}"
+    X["ctWmLinkRevShape"] = "linear push" if lo["shape"] == "linear" else "static friction"
+    X["ctWmLinkPosHi"] = f"{wc.rho.max():.2f}"
+    X["ctWmLinkPosLo"] = f"{wc[wc.strength == 1].rho.min():.2f}"
+    X["ctFits"] = f"{len(v):,}"
+    rows = []
+    for within, lab in (("all", "All 25 versions"), ("world model", "World model's 12")):
+        for shape, sl in (("linear", "linear push"), ("stiction", "static friction")):
+            x = L[(L.within == within) & (L["shape"] == shape)].set_index("strength")
+            cells = [f"{x.loc[k, 'rho']:.2f} ({x.loc[k, 'lo']:.2f}, {x.loc[k, 'hi']:.2f})" for k in (0.0, 0.5, 1.0, 1.5)]
+            rows.append(f"{lab}, {sl} & " + " & ".join(cells).replace("-", "$-$") + r" \\")
+    (GEN / "tab_control_link.tex").write_text(r"""\begin{table*}[t]
+\centering
+\caption{\textbf{Carts: does forecasting the past well go with better answers about new pushes?} Rank correlation
+between forecast error and error on new pushes over versions, within each world, averaged over three seeds, with a
+95\% bootstrap interval over versions, at each operator strength (how strongly the pushes follow the headwind; 0 is
+at random). Positive means better forecasters gave better answers (added; amendment 11).}
+\label{tab:control_link}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Operator strength & 0 & 0.5 & 1 & 1.5 \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table*}
+""")
+    return X
 
 
 def pct_macros():
@@ -508,6 +569,7 @@ def macros(d, L):
     X.update(table_dosing())
     X.update(nostate_macros())
     X.update(pct_macros())
+    X.update(control())
     import re
     num = re.compile(r"-(?=\d)")  # a typeset minus sign in every number
     (GEN / "p3_macros.tex").write_text("".join(

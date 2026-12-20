@@ -1,17 +1,24 @@
 {\small
-\textbf{Abstract.} A buyer who has run discounts of up to 40\% and is considering 50\% needs to know how much sales
-would change under the new offer, not only how well a model forecasts the plans already run. The two can diverge:
-merchants promote in weeks they already expect to be busy, so a model can forecast those weeks well while giving the
-discount credit for the busy week. We test whether forecast accuracy picks the model that predicts the change in sales
-correctly. In generated stores, where the expected sales under any plan are known, we train a world model, LightGBM and
-a log-linear regression on the merchants' plans and score the change each predicts for plans held out of training.
-In simulation, forecast accuracy was more informative across model families than among versions of the same world
-model; within that family the relationship sometimes reversed when promotions followed demand. The action-learning
-variants we tested did not reduce the error in the predicted change; the recorded regular price together with
-constraints on how price can act reduced it in simulation. With the same constraints,
-the regression was better where its curve could represent the true response, and the constrained world model was
-better in one design where it could not. Public data cannot show the change in sales for one store-week under two
-plans. On discounts deeper than any in training in the Breakfast at the Frat data, the regular price and constraints
-improved the world model's sales forecasts, but LightGBM remained more accurate, both on cuts with no recorded display
-or circular support and across all such cuts. A model should be evaluated on the decision it will be used for.
+\textbf{Abstract.} A world model should tell us what happens when we take an action. It is trained on past data in
+which people chose the actions, and it is usually judged by how well it forecasts that data. When people choose
+actions using information the model never sees, the model can forecast the past well and still get the effect of a
+new action wrong, sometimes even its direction.\par\smallskip
+We test this in three generated settings where the true effect of any action is known: retail stores where merchants
+discount in weeks they expect to be busy, a clinic where doctors give larger doses to sicker patients, and carts on a
+track that an operator pushes harder into a headwind the model cannot see. Each model learns from the history and is
+then asked about actions that were never taken, such as deeper discounts, higher doses and stronger pushes.\par\smallskip
+Forecast accuracy was a poor guide. In some settings the world model versions that forecast the past best gave the
+worst answers about new actions (rank correlation \linkBWmOne{} in retail, \dsWmLinkHigh{} in the clinic and
+\ctWmLinkRev{} for the carts). The cart model predicted that a full push would send the cart backwards, because in its
+history the big pushes came when the cart barely moved. JEPA pretraining and latent consistency checks did not reduce
+these errors. What did reduce them was giving the model the quantity the action works through, the regular price in
+retail and the cart's velocity, together with a rule that the action can only move the outcome one way. The added
+quantity on its own did not help. With both, the world model's error fell from \errBWm{} to \errBShape{} in retail and
+from \ctStiWm{} to \ctStiRule{} for carts with static friction, where it then beat a regression and LightGBM given the
+same information in \ctStiLlWon{} and \ctStiLgbWon{} of \ctStiLlN{} worlds. In the clinic the rule fixed the direction
+of a dose's effect but not its size.\par\smallskip
+The same risk applies to any world model trained on actions that people or earlier systems chose, such as driving
+logs, robot demonstrations and clinical records. We release the three generators so others can test their own models
+on actions outside the history, see how much of this hidden influence their model can tolerate before its answers
+turn wrong, and check whether a change to the model fixes the problem before relying on it for decisions.
 \par}

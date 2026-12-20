@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Carts: does forecasting the past well go with better answers about new pushes?} Rank correlation
+between forecast error and error on new pushes over versions, within each world, averaged over three seeds, with a
+95\% bootstrap interval over versions, at each operator strength (how strongly the pushes follow the headwind; 0 is
+at random). Positive means better forecasters gave better answers (added; amendment 11).}
+\label{tab:control_link}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Operator strength & 0 & 0.5 & 1 & 1.5 \\
+\midrule
+All 25 versions, linear push & 0.71 (0.48, 0.83) & $-$0.30 ($-$0.67, 0.24) & 0.04 ($-$0.35, 0.42) & 0.05 ($-$0.37, 0.46) \\
+All 25 versions, static friction & 0.55 (0.36, 0.70) & $-$0.59 ($-$0.75, $-$0.28) & 0.26 ($-$0.03, 0.44) & $-$0.06 ($-$0.41, 0.36) \\
+World model's 12, linear push & 0.26 ($-$0.10, 0.68) & $-$0.75 ($-$0.86, $-$0.39) & 0.75 (0.39, 0.86) & 0.58 (0.30, 0.80) \\
+World model's 12, static friction & $-$0.31 ($-$0.68, 0.13) & 0.03 ($-$0.27, 0.28) & 0.79 (0.47, 0.86) & $-$0.17 ($-$0.56, 0.22) \\
+\bottomrule
+\end{tabular}
+\end{table*}
